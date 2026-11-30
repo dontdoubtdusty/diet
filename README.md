@@ -41,7 +41,7 @@ Once it's installed, it opens full screen with its own icon and works without an
 | `sw.js` | Saves a copy of the app so it opens offline |
 | `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | The app icon at each size browsers and phones ask for |
 
-**When you update the app:** change `VERSION` at the top of `sw.js` (for example from `v6` to `v7`). That tells installed copies to pick up the new files.
+**When you update the app:** nothing extra to do. Installed copies load the newest files whenever they're online and use the saved copy only when offline.
 
 ## Your data
 
