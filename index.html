@@ -291,7 +291,7 @@ nav .tb.on{color:var(--tc)}
 .fb .pl{flex:none;width:30px;height:30px;border-radius:50%;background:color-mix(in srgb,var(--mc) 28%,transparent);display:grid;place-content:center;font:600 20px/1 var(--fd)}
 .fsv{flex:none;background:none;color:var(--mu);font-size:12px;font-weight:800;padding:6px 8px;border-radius:10px;border:1px solid var(--bd)}
 /* Drag to move foods between meals */
-.grip{flex:none;display:flex;align-items:center;justify-content:center;width:22px;height:34px;align-self:center;margin-left:-6px;color:var(--mu);opacity:.45;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
+.grip{flex:none;display:flex;align-items:center;justify-content:center;width:22px;height:34px;align-self:center;margin-left:-6px;color:var(--mu);opacity:.45;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .grip:is(:active,.prs){cursor:grabbing}
 .it.dragging{opacity:.3}
 .ghostrow{position:fixed;z-index:40;pointer-events:none;background:var(--card);border-radius:10px;box-shadow:0 10px 24px rgba(16,24,40,.18),0 0 0 1px var(--bd)}
@@ -351,7 +351,7 @@ body.dragging,body.dragging *{cursor:grabbing!important;-webkit-user-select:none
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 </style>
 
-</head><body><header class="top"><span class="tt"><svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#ff8a1f"/><circle cx="16" cy="16" r="12.2" fill="#fff1c2"/><circle cx="16" cy="16" r="10.6" fill="#ffc533"/><path d="M16 6v20M6 16h20M8.6 8.6l14.8 14.8M23.4 8.6 8.6 23.4" stroke="#fff1c2" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#fff1c2"/></svg><span><span class="jz">Big Skinny</span> Health <span class="ver">v0.47.0</span></span></span><button id="gear" class="gear" aria-label="Settings" data-a="gear"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+</head><body><header class="top"><span class="tt"><svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#ff8a1f"/><circle cx="16" cy="16" r="12.2" fill="#fff1c2"/><circle cx="16" cy="16" r="10.6" fill="#ffc533"/><path d="M16 6v20M6 16h20M8.6 8.6l14.8 14.8M23.4 8.6 8.6 23.4" stroke="#fff1c2" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#fff1c2"/></svg><span><span class="jz">Big Skinny</span> Health <span class="ver">v0.48.0</span></span></span><button id="gear" class="gear" aria-label="Settings" data-a="gear"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <div class="vclip"><main id="app"></main></div>
 <nav id="nav"></nav>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -1122,7 +1122,8 @@ const rmPeek=()=>{const p=$('#peek');if(p)p.remove()};
 })();
 
 // Drag a food by its handle onto another meal (or to a new spot in the same one). Works with touch and mouse.
-(function(){let G=null;
+(function(){let G=null,P=null;const HOLD=350,SLOP=10;   // touch: hold the handle HOLD ms (finger still) to pick a food up; mouse: at once
+ const unhold=()=>{if(P){clearTimeout(P.t);P=null}};
  const clear=()=>{document.querySelectorAll('.meal.drop').forEach(c=>c.classList.remove('drop'))};
  function place(x,y){G.gh.style.transform=`translate3d(${x-G.ox}px,${y-G.oy}px,0)`;
   const card=document.elementFromPoint(x,y)?.closest('.meal');clear();if(!card){G.mk.remove();G.to=null;return}
@@ -1132,18 +1133,23 @@ const rmPeek=()=>{const p=$('#peek');if(p)p.remove()};
   G.to=card.dataset.k;G.idx=idx}
  function scrollLoop(){if(!G)return;const h=innerHeight,e=90,v=G.y<e?-(e-G.y)/6:G.y>h-e-70?(G.y-(h-e-70))/6:0;if(v){scrollBy(0,v);place(G.x,G.y)}G.raf=requestAnimationFrame(scrollLoop)}
  document.addEventListener('pointerdown',e=>{const g=e.target.closest('.grip');if(!g||OB>=0||(e.button&&e.pointerType=='mouse'))return;
-  const row=g.closest('.it');if(!row)return;e.preventDefault();document.activeElement?.blur?.();
+  const row=g.closest('.it');if(!row||G)return;
+  if(e.pointerType=='mouse'){e.preventDefault();start(g,row,e.clientX,e.clientY,e.clientX,e.clientY,e.pointerId);return}
+  unhold();P={g,row,x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,id:e.pointerId,t:setTimeout(()=>{const p=P;P=null;start(p.g,p.row,p.x,p.y,p.lx,p.ly,p.id)},HOLD)}});
+ document.addEventListener('contextmenu',e=>{if(e.target.closest('.grip'))e.preventDefault()});
+ function start(g,row,x0,y0,x,y,pid){document.activeElement?.blur?.();
   const r=row.getBoundingClientRect(),gh=row.cloneNode(true);gh.classList.add('ghostrow');gh.style.width=r.width+'px';gh.style.left=r.left+'px';gh.style.top=r.top+'px';
   const mk=document.createElement('div');mk.className='dropmk';
-  G={row,gh,mk,from:row.dataset.m,i:+row.dataset.i,ox:e.clientX,oy:e.clientY,x:e.clientX,y:e.clientY,to:null,idx:0,pid:e.pointerId};
+  G={row,gh,mk,from:row.dataset.m,i:+row.dataset.i,ox:x0,oy:y0,x,y,to:null,idx:0,pid};
   document.body.appendChild(gh);row.classList.add('dragging');document.body.classList.add('dragging');
-  try{g.setPointerCapture(e.pointerId)}catch(_){}
+  try{g.setPointerCapture(pid)}catch(_){}
   window.Feedback&&Feedback.hap('tick')
-  place(e.clientX,e.clientY);G.raf=requestAnimationFrame(scrollLoop)});
- document.addEventListener('pointermove',e=>{if(!G||e.pointerId!==G.pid)return;e.preventDefault();G.x=e.clientX;G.y=e.clientY;place(G.x,G.y)},{passive:false});
+  place(x,y);G.raf=requestAnimationFrame(scrollLoop)}
+ document.addEventListener('pointermove',e=>{if(P&&e.pointerId==P.id){P.lx=e.clientX;P.ly=e.clientY;if(Math.hypot(e.clientX-P.x,e.clientY-P.y)>SLOP)unhold()}
+  if(!G||e.pointerId!==G.pid)return;e.preventDefault();G.x=e.clientX;G.y=e.clientY;place(G.x,G.y)},{passive:false});
  // Stop the page from scrolling under the finger while dragging
  document.addEventListener('touchmove',e=>{if(G)e.preventDefault()},{passive:false});
- function end(e,drop){if(!G||(e&&e.pointerId!==G.pid))return;const g=G;G=null;cancelAnimationFrame(g.raf);
+ function end(e,drop){if(e&&P&&e.pointerId==P.id)unhold();if(!G||(e&&e.pointerId!==G.pid))return;const g=G;G=null;cancelAnimationFrame(g.raf);
   g.gh.remove();g.mk.remove();g.row.classList.remove('dragging');document.body.classList.remove('dragging');clear();
   if(!drop||!g.to)return;const from=g.from,to=g.to,i=g.i,day=D,src=items(day,from);
   if(from==to&&g.idx==i)return;
