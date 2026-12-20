@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.49.0 (2026-12-20)
+- Big Skinny is fully orange now, its own color in the Big apps rainbow: logo, wordmark, background and the home screen icon.
+- Tabs, meals, exercise and the weight line use the shared Big apps colors; checks and "good" marks are graphite, the same in every Big app.
+
 ## 0.48.0 (2026-12-15)
 - To move a food on a phone, press and hold its dots for a moment before dragging. Scrolling past the dots no longer moves things by accident.
 
