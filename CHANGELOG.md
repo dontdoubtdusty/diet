@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.53.0 (2026-12-21)
+- A **Suggested target** card on the Goal tab. After about 2 weeks of logging food and weighing in, it looks at the last 3 weeks: what you ate on the days you logged, and which way your weight went. From that it works out what your body really burns and suggests a daily target for your pace.
+- It only suggests. Tap **Use** to take it (you can undo, or go back to the estimate any time), or **Not now** and it asks again in a week. Until it has enough to go on, it shows how many days you've logged so far.
+
 ## 0.52.0 (2026-12-21)
 - **Scan barcode** on the Add tab: point the phone's camera at a food's barcode. A food you've scanned before is logged straight away, even offline. A new one is looked up on Open Food Facts, a free food database, and shows its calories, serving, protein, carbs and fat; **Add** saves it to My foods with its barcode and logs it, or **Edit first** lets you fix it.
 - **Search online** on the Add tab: type a food and look it up on Open Food Facts, then pick the right product.

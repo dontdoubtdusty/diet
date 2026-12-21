@@ -1,6 +1,7 @@
 # Session log
 
 ## Open reminders
+- [S] Phone-test Food lookup, 0.52.0 (board, Needs testing): a real scan, offline rescan, Search online; update the app on every synced device (data v9).
 - [S] Phone-test the Connie fixes (board, Needs testing): step 3 done and pushed 2026-12-21.
 
 ## Sessions
@@ -14,3 +15,4 @@
 | 6 | 2026-12-21 | 0.50.0 | Connie step 3, 0.50.0: Move to meal by tap or arrow keys; 48 px food-row taps (stepper keeps its look); striped over bars; fits at 275 px (150% zoom); 12 px text; darker light-mode labels; date focus ring. Touch block had landed in the small first style tag, moved to the main one. Committed and pushed. | Owner tests the Connie fixes card on the phone (Needs testing); then the Catch Up plan decision rounds |
 | 5 | 2026-12-21 | 0.49.1 | Connie color fixes 0.49.1: text tones, picked chip text, shared focus ring. a11y-check 0 text (was 2), 1 focus (weigh-in date, the browser's own mark the tool can't measure; was 8 kinds); app-check --gate PASS (version label 10 px, known). |
 | 7 | 2026-12-21 | 0.51.0 | Catch Up M5: nutrients per food and per day (data v8: nu on foods and logged items, set.nut), Nutrients card on Today, editor boxes, recipes add up parts, optional Added sugar and Cholesterol trackers with General / Watching / own and General / Lowering LDL / Doctor's limits. Builds the two tracker idea cards (removed; leftovers named on the Nutrients card). check-nutrients.js 21 of 21 PASS, app-check gate PASS (first-run screen only, no fixture), bad-shape and unreadable 7/7. Committed and pushed (7705089). | Owner: phone-test (board card). |
+| 8 | 2026-12-21 | 0.52.0 | 0.52.0 Catch Up L3: Scan barcode (BarcodeDetector, typed number fallback) and Search online (Open Food Facts; search.openfoodfacts.org, old cgi search needs an account); found foods saved to My foods with bc, known barcodes log offline; data v9. Check claude/check-lookup.js 24/24, check-nutrients ALL PASS, app-check PASS. Committed and pushed (024bb28), live. | Owner phone-tests Food lookup (Needs testing); update the app on every synced device. Catch Up M6 (suggested target) later. |

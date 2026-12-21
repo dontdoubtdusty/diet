@@ -394,7 +394,7 @@ button:where(:not(.lnk)){min-width:48px}
 .step .qin{min-height:48px;margin:-10px 0}
 </style>
 
-</head><body><header class="top"><span class="tt"><svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#f27a12"/><circle cx="16" cy="16" r="12.2" fill="#ffe8d1"/><circle cx="16" cy="16" r="10.6" fill="#ffa24a"/><path d="M16 6v20M6 16h20M8.6 8.6l14.8 14.8M23.4 8.6 8.6 23.4" stroke="#ffe8d1" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#ffe8d1"/></svg><span><span class="jz">Big Skinny</span> Health <span class="ver">v0.52.0</span></span></span><button id="gear" class="gear" aria-label="Settings" data-a="gear"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+</head><body><header class="top"><span class="tt"><svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#f27a12"/><circle cx="16" cy="16" r="12.2" fill="#ffe8d1"/><circle cx="16" cy="16" r="10.6" fill="#ffa24a"/><path d="M16 6v20M6 16h20M8.6 8.6l14.8 14.8M23.4 8.6 8.6 23.4" stroke="#ffe8d1" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#ffe8d1"/></svg><span><span class="jz">Big Skinny</span> Health <span class="ver">v0.53.0</span></span></span><button id="gear" class="gear" aria-label="Settings" data-a="gear"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <div class="vclip"><main id="app"></main></div>
 <nav id="nav"></nav>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -529,8 +529,10 @@ function up(p,v,t,el){const err=setPath(p,v,t);if(err&&err!='gone'){toast(err);i
 // never going below a common floor (1,200 women / 1,500 men). Maintenance instead when you're at goal,
 // your goal is above your weight (why:'gain'), or maintenance itself is already at or under the floor (why:'low').
 // act: activity multiplier to use (a day's own level); leave it out for your usual level.
-function target(act){const p=S.prof,age=profAge(p);if(!(age>0&&num(p.ft)>0&&num(p.lbs)>0&&num(p.goal)>0))return null;
- const kg=num(p.lbs)*.45359237,cm=(num(p.ft)*12+num(p.inch))*2.54,bmr=10*kg+6.25*cm-5*age+(p.sex=='m'?5:-161),tdee=bmr*num(act||p.act||1.2),toLose=num(p.lbs)-num(p.goal),floorV=p.sex=='m'?1500:1200;
+// adj: calories added to maintenance when you took a suggested target from your results (prof.adj, Catch Up M6);
+// pass a number to try another adjustment, 0 for the plain estimate.
+function target(act,adj){const p=S.prof,age=profAge(p);if(!(age>0&&num(p.ft)>0&&num(p.lbs)>0&&num(p.goal)>0))return null;
+ const kg=num(p.lbs)*.45359237,cm=(num(p.ft)*12+num(p.inch))*2.54,bmr=10*kg+6.25*cm-5*age+(p.sex=='m'?5:-161),tdee=bmr*num(act||p.act||1.2)+num(adj==null?p.adj:adj),toLose=num(p.lbs)-num(p.goal),floorV=p.sex=='m'?1500:1200;
  if(toLose<=0.5)return {bmr,tdee,t:r10(tdee),phase:'maintain',why:toLose<-0.5?'gain':'goal'};
  if(tdee<=floorV)return {bmr,tdee,t:r10(tdee),phase:'maintain',why:'low',floorV};
  const raw=tdee-num(p.pace)*500,t=r10(Math.max(raw,floorV)),def=tdee-t,rate=def*7/3500,weeks=rate>0.05?toLose/rate:null;
@@ -854,11 +856,43 @@ const optList=(list,cur,act,k)=>`<div class="opts">${list.map(([v,l,d])=>`<butto
 const actOpts=(cur,act)=>optList(ACTV.map(([v,,l,d])=>[v,l,d]),num(cur),act,'act');
 const paceOpts=(cur,act)=>optList(PACE.map(v=>[v,qs(v)+' lb a week',PACE_TXT[v]]),num(cur),act,'pace');
 function resLines(t){const rate=t.phase=='lose'?Math.round(t.rate*10)/10:0;
- return `<div><div class="ln"><span>Resting burn (BMR)</span><b>${fmt(t.bmr)}</b></div><div class="ln"><span>Maintenance</span><b>${fmt(t.tdee)}</b></div>${t.phase=='lose'?`<div class="ln"><span>Daily deficit</span><b>${fmt(t.def)}</b></div>${t.weeks?`<div class="ln"><span>${qs(Math.round(t.toLose*10)/10)} lb to go</span><b>~${Math.ceil(t.weeks)} weeks \u00b7 ${longDate(t.date)}</b></div>`:''}`:''}</div>
+ return `<div><div class="ln"><span>Resting burn (BMR)</span><b>${fmt(t.bmr)}</b></div><div class="ln"><span>Maintenance${num(S.prof.adj)?' (from your results)':''}</span><b>${fmt(t.tdee)}</b></div>${t.phase=='lose'?`<div class="ln"><span>Daily deficit</span><b>${fmt(t.def)}</b></div>${t.weeks?`<div class="ln"><span>${qs(Math.round(t.toLose*10)/10)} lb to go</span><b>~${Math.ceil(t.weeks)} weeks \u00b7 ${longDate(t.date)}</b></div>`:''}`:''}</div>
  ${t.phase=='lose'&&t.floor?`<p class="note">Your target is held at ${fmt(t.t)} so it doesn't drop below ${fmt(t.floorV)}, a common minimum. That makes the pace about ${qs(rate)} lb a week.</p>`:''}
  ${t.phase=='maintain'?`<p class="note">${t.why=='gain'?'Your goal is above your current weight. This tracker plans for losing or maintaining, so your target is maintenance.'
   :t.why=='low'?`Your maintenance estimate is already at or below ${fmt(t.floorV)}, a common minimum, so your target is maintenance. A doctor or dietitian can help you plan weight loss safely.`
   :'You’re at your goal weight, so your target is maintenance.'}</p>`:''}`}
+// ---- Suggested target from your results (Catch Up M6) ----
+// Over the last 3 weeks (to yesterday): the average net calories on days with food logged, and the weight trend (a
+// straight line fitted through the weigh-ins, so one heavy morning doesn't swing it). 3,500 calories is about a pound,
+// so what your body really burns = average eaten + pounds lost a day x 3,500. That replaces the formula's maintenance
+// only when you tap Use it; it is saved as prof.adj (the difference), so each day's activity level still counts.
+const SUG_DAYS=21,SUG_MIN=14,SUG_SNOOZE=7;
+const daysApart=(a,b)=>Math.round((new Date(b+'T00:00')-new Date(a+'T00:00'))/864e5);
+function sugCalc(){const T0=tdy(),from=addDays(T0,-SUG_DAYS),to=addDays(T0,-1),net=[];
+ for(let d=from;d<=to;d=addDays(d,1)){const f=foodTot(d);if(f>0)net.push(f-burned(d))}
+ const w=wSorted().filter(x=>x.d>=from&&x.d<=T0),span=w.length>1?daysApart(w[0].d,w[w.length-1].d):0;
+ if(net.length<SUG_MIN||span<SUG_MIN)return {wait:1,logged:net.length,span};
+ const pts=w.map(x=>[daysApart(from,x.d),num(x.lbs)]),mx=sum(pts,p=>p[0])/pts.length,my=sum(pts,p=>p[1])/pts.length;
+ const slope=sum(pts,p=>(p[0]-mx)*(p[1]-my))/sum(pts,p=>(p[0]-mx)**2);   // lb a day (negative = losing)
+ const eat=sum(net,v=>v)/net.length,meas=eat-slope*3500,base=target(null,0);
+ if(!base||!(meas>=1000&&meas<=5000))return null;   // too odd to trust (a missed meal log, a scale in kg)
+ const adj=r10(meas-base.tdee),sug=target(null,adj);
+ return {logged:net.length,wn:w.length,eat,wk:slope*7,meas,est:base.tdee,adj,sug,cur:target()}}
+function sugCard(){const t=target();if(!t)return '';const c=sugCalc(),a=num(S.prof.adj),T0=tdy();
+ const using=a?`<p class="mu" style="margin:8px 0 0">Your maintenance comes from your results (${a>0?'+':'\u2212'}${fmt(Math.abs(a))} on the estimate). <button class="lnk" data-a="sugReset">Back to the estimate</button></p>`:'';
+ if(!c)return using?`<section class="card"><div class="sec">Suggested target</div>${using}</section>`:'';
+ if(c.wait)return `<section class="card"><div class="sec">Suggested target</div><p class="mu" style="margin:0">After about 2 weeks of logging food and weighing in, this suggests a target from what your body actually does. So far: ${c.logged} of ${SUG_MIN} days logged in the last 3 weeks${c.span?`, weigh-ins ${c.span} of ${SUG_MIN} days apart`:', and weigh in at least twice'}.</p>${using}</section>`;
+ const wk=Math.round(c.wk*10)/10,trend=Math.abs(wk)<0.1?'your weight held steady':(wk<0?'you lost ':'you gained ')+(Math.abs(wk)<0.1?'':qs(Math.abs(wk))+' lb a week');
+ const same=Math.abs(c.sug.t-c.cur.t)<50,snz=S.set.sugNo&&daysApart(S.set.sugNo,T0)<SUG_SNOOZE;
+ const how=`<p style="margin:0">Over the last 3 weeks you ate about <b>${fmt(c.eat)}</b> a day (${c.logged} days logged, ${c.wn} weigh-ins) and ${trend}. So your body burns about <b>${fmt(c.meas)}</b> a day; the estimate says ${fmt(c.est)}.</p>`;
+ if(same)return `<section class="card"><div class="sec">Suggested target</div>${how}<p class="mu" style="margin:8px 0 0">Your target of ${fmt(c.cur.t)} already fits your results.</p>${using}</section>`;
+ if(snz)return using?`<section class="card"><div class="sec">Suggested target</div>${using}</section>`:'';
+ const goal=c.sug.phase=='lose'?`to lose ${qs(num(S.prof.pace))} lb a week`+(c.sug.floor?` (held at the ${fmt(c.sug.floorV)} minimum)`:''):'to stay where you are';
+ return `<section class="card sugc"><div class="sec">Suggested target</div>${how}
+ <p style="margin:10px 0 0">${goal[0].toUpperCase()+goal.slice(1)}, eat about <b>${fmt(c.sug.t)}</b> a day instead of ${fmt(c.cur.t)}.</p>
+ <div class="row" style="margin-top:10px;justify-content:flex-end;gap:8px"><button class="btn g bd" data-a="sugNo">Not now</button><button class="btn" data-a="sugUse">Use ${fmt(c.sug.t)}</button></div>
+ <p class="mu" style="margin:8px 0 0">Nothing changes unless you tap Use. It's only as good as your logging: days you didn't log don't count.</p>${using}</section>`}
+
 // ---- Weight (Goal tab) ----
 let WD='',WL='',WFL='',WFE=0,WR='3m',WALL=0;   // log date, log weight, message, is-error, chart range, show whole history
 const WRANGES=[['1m','1M',30],['3m','3M',91],['1y','1Y',365],['all','All',0]];
@@ -891,7 +925,7 @@ function wCard(){const a=wSorted(),l=a[a.length-1],f=a[0],g=num(S.prof.goal),T0=
 function vGoal(){const p=S.prof,t=target();
  const res=t?`<div class="row" style="justify-content:space-between;align-items:flex-start;flex-wrap:wrap"><div class="tbig"><span class="mu">Eat about</span><b>${fmt(t.t)}</b><span class="mu">calories on a usual day</span></div><span class="chip ${t.phase=='lose'?'over':'ok'}" style="margin-top:4px">${t.phase=='lose'?`Losing ${qs(Math.round(t.rate*10)/10)} lb a week`:'Maintaining'}</span></div><div style="margin-top:12px">${resLines(t)}</div><p class="mu" style="margin:8px 0 0">Set how active each day is on Today, and your target for that day follows.</p>`
   :`<p class="mu" style="margin:0">${num(p.goal)>0?'Some details are missing. Fill them in under Settings, About you.':'Enter your goal weight below to get your daily target.'}</p>`;
- return `<h2 class="ph">Daily target</h2><section class="card">${res}</section>
+ return `<h2 class="ph">Daily target</h2><section class="card">${res}</section>${sugCard()}
  <section class="card"><div class="sec">Your plan</div><div class="form">
  <div class="fr"><label for="pg">Goal weight</label><input id="pg" type="number" inputmode="decimal" value="${esc(p.goal)}" placeholder="160" data-p="prof.goal" data-t="n"><span class="unit">lb</span></div>
  <div class="fr col"><label>Pace</label><div class="seg p4">${PACE.map(v=>`<button class="${num(p.pace)==v?'on':''}" data-a="prof" data-k="pace" data-v="${v}">${qs(v)} lb/wk</button>`).join('')}</div></div>
@@ -1134,6 +1168,11 @@ const ACT={
  nutPick:d=>{S.set.nut[d.k]=d.v;save();R()},
  nutOwn:(d,el)=>{const v=parseFloat(el.value);if(v>0)S.set.nut[d.k]=Math.round(v*10)/10;else toast('Enter a number above 0');save();R()},
  prof:d=>{S.prof[d.k]=d.k=='sex'?d.v:num(d.v);snapTarget();save();R()},
+ // Suggested target (Goal tab): take it, put it off for a week, or go back to the formula's estimate. Each can be undone.
+ sugUse:()=>{const c=sugCalc();if(!c||c.wait)return;const old=S.prof.adj;S.prof.adj=c.adj;S.set.sugNo='';snapTarget();save();R();
+  toast('Target set to '+fmt(target().t),()=>{if(old==null)delete S.prof.adj;else S.prof.adj=old;snapTarget();save();R()})},
+ sugNo:()=>{S.set.sugNo=tdy();save();R();toast('Okay, it can ask again in a week')},
+ sugReset:()=>{const old=S.prof.adj;delete S.prof.adj;snapTarget();save();R();toast('Back to the estimate: '+fmt(target().t),()=>{S.prof.adj=old;snapTarget();save();R()})},
  // Set the activity level for the day shown on Today; a past day's saved target is worked out again with it
  born:(d,el)=>{const b=readBorn('pbm','pby');if(b==='')return;if(b===null){toast(RANGE.age[2]);R();return}S.prof.born=b;delete S.prof.age;snapTarget();save();R()},
  dayAct:d=>{const x=dayEnsure(D);x.act=num(d.v);if(D<tdy()){const t=target(x.act);if(t)x.t=t.t}else snapTarget();save();R()},
