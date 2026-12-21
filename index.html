@@ -293,6 +293,16 @@ nav .tb.on{color:var(--tc)}:root[data-theme="dark"] nav .tb.on{color:color-mix(i
 .sv{display:flex;align-items:center;gap:8px;margin-left:auto;font-size:14px;font-weight:700;color:var(--mu);cursor:pointer}
 .sflash{font-size:14px;font-weight:700;color:var(--ac);min-height:1em}
 .sflash.err{color:var(--neg)}
+/* Food lookup: buttons under the food form, the result panel, and the full-screen camera scanner */
+.lkb .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.lkm{margin:4px 2px 0;font-weight:700}.lkl{margin-top:6px}
+.lkf{display:grid;gap:4px;padding:4px 2px}.lkn{font:700 18px/1.25 var(--fd)}.lkc{font-size:15px}.lkc b{font-size:20px}
+#scan{position:fixed;inset:0;z-index:60;background:#000;display:flex;flex-direction:column}
+#scan .scw{position:relative;flex:1;min-height:0;overflow:hidden}#scan video{width:100%;height:100%;object-fit:cover;display:block}
+#scan .scf{position:absolute;left:10%;right:10%;top:50%;height:30%;transform:translateY(-50%);border:3px solid #fff;border-radius:16px;box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}
+#scan .scp{border-radius:22px 22px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+#scan.nocam{background:rgba(20,10,5,.55);justify-content:flex-end}#scan.nocam .scw{display:none}
+#scan .row{display:flex;gap:8px}#scan .row input{flex:1;min-width:0}
 .fi{display:flex;align-items:center;gap:6px}
 .fi+.fi{border-top:1px solid var(--bd)}
 .fb{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:none;color:var(--tx);padding:7px 2px;text-align:left;transition:transform .2s var(--bounce)}
@@ -384,7 +394,7 @@ button:where(:not(.lnk)){min-width:48px}
 .step .qin{min-height:48px;margin:-10px 0}
 </style>
 
-</head><body><header class="top"><span class="tt"><svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#f27a12"/><circle cx="16" cy="16" r="12.2" fill="#ffe8d1"/><circle cx="16" cy="16" r="10.6" fill="#ffa24a"/><path d="M16 6v20M6 16h20M8.6 8.6l14.8 14.8M23.4 8.6 8.6 23.4" stroke="#ffe8d1" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#ffe8d1"/></svg><span><span class="jz">Big Skinny</span> Health <span class="ver">v0.51.0</span></span></span><button id="gear" class="gear" aria-label="Settings" data-a="gear"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+</head><body><header class="top"><span class="tt"><svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#f27a12"/><circle cx="16" cy="16" r="12.2" fill="#ffe8d1"/><circle cx="16" cy="16" r="10.6" fill="#ffa24a"/><path d="M16 6v20M6 16h20M8.6 8.6l14.8 14.8M23.4 8.6 8.6 23.4" stroke="#ffe8d1" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#ffe8d1"/></svg><span><span class="jz">Big Skinny</span> Health <span class="ver">v0.52.0</span></span></span><button id="gear" class="gear" aria-label="Settings" data-a="gear"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <div class="vclip"><main id="app"></main></div>
 <nav id="nav"></nav>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -464,6 +474,8 @@ const MIGRATIONS=[
   S.set.nut={sg:n.sg?1:0,sgp:['gen','watch','own'].includes(n.sgp)?n.sgp:'gen',sgo:num(n.sgo)>0?num(n.sgo):25,ch:n.ch?1:0,chp:['gen','ldl','own'].includes(n.chp)?n.chp:'gen',sfo:num(n.sfo)>0?num(n.sfo):13,cho:num(n.cho)>0?num(n.cho):200};
   const fix=o=>{if(!o||typeof o!='object')return;const c=cleanNu(o.nu);if(c)o.nu=c;else delete o.nu};
   S.foods.forEach(fix);Object.values(S.days).forEach(day=>{if(day&&typeof day=='object')MEALS.forEach(m=>(Array.isArray(day[m.k])?day[m.k]:[]).forEach(fix))})},
+ // v9: a saved food may carry bc, the product's barcode (8 to 14 digits; 12-digit UPC codes get a leading 0), set by Scan barcode
+ S=>{S.foods.forEach(f=>{if(f&&'bc' in f){const c=bcNorm(f.bc);if(c)f.bc=c;else delete f.bc}})},
 ];
 // ---- Nutrients (M5): protein, carbs and fat always; added sugar and the cholesterol set when switched on in Settings ----
 const NU=[['p','Protein','g',4],['c','Carbs','g',4],['fat','Fat','g',9],['sg','Added sugar','g'],['sf','Saturated fat','g'],['ch','Cholesterol','mg'],['fb','Fiber','g']];
@@ -573,6 +585,8 @@ function unlog(d,k,id){const a=items(d,k),i=a.findIndex(x=>x.id==id);if(i>=0)a.s
 // =====================================================================
 // 5. SHARED UI
 // =====================================================================
+const ICBC='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7V5h3M17 5h3v2M20 17v2h-3M7 19H4v-2M8 9v6M11 9v6M14 9v6M17 9v6"/></svg>';
+const ICSR='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>';
 const ICX='<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
 const ICG='<svg viewBox="0 0 10 16" width="10" height="16" aria-hidden="true"><g fill="currentColor"><circle cx="2.5" cy="3" r="1.5"/><circle cx="7.5" cy="3" r="1.5"/><circle cx="2.5" cy="8" r="1.5"/><circle cx="7.5" cy="8" r="1.5"/><circle cx="2.5" cy="13" r="1.5"/><circle cx="7.5" cy="13" r="1.5"/></g></svg>';
 const CHL='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
@@ -737,10 +751,86 @@ function vFood(){const units=S.set.units||[],cur=(FE.u||'').trim(),opts=['',...u
  </div></section>
  <section class="card form"><div class="sec">Nutrition per serving <i>(optional)</i></div><div class="nug">${nuKeys().map(k=>{const [,l,u]=NU.find(x=>x[0]==k);return `<label class="nuf"><span class="mu">${l}</span><span class="nui"><input type="number" inputmode="decimal" min="0" step="any" value="${esc(FE.nu[k]??'')}" data-nu="${k}" aria-label="${l} per serving, ${u}"><span class="mu">${u}</span></span></label>`}).join('')}</div>
  <p class="mu" style="margin:0">From the label. Leave a box empty if you don’t know it.${S.set.nut.sg||S.set.nut.ch?'':' Added sugar and cholesterol can be switched on in Settings.'}</p></section>
+ ${FE.bc?`<p class="mu" style="margin:0 2px">Barcode ${esc(FE.bc)}: scanning it finds this food. <button class="lnk" data-a="feNoBc" style="display:inline;padding:0 4px">Remove barcode</button></p>`:''}
  ${FE.id?'<p class="mu" style="margin:0 2px">Changes here also update every day you\u2019ve logged this food. Servings logged stay the same.</p>':''}
  ${FERR?`<div class="sflash err" aria-live="polite">${esc(FERR)}</div>`:''}
  <button class="btn wide" data-a="feSave">${FE.id?'Save changes':'Save food'}</button>
  ${FE.id?'<button class="danger" data-a="feDel">Delete food</button>':''}`}
+
+// ---- Food lookup (Catch Up plan L3): scan a barcode or search Open Food Facts, then save it to My foods ----
+// A barcode already in My foods is found on the phone, so it works offline; only new ones go online.
+// Open Food Facts is a free, open food database (openfoodfacts.org); only the barcode or the search words are sent.
+const OFF_FIELDS='code,product_name,product_name_en,brands,serving_size,serving_quantity,serving_quantity_unit,nutriments';
+let LK=null;   // UI-only lookup state on the Add tab: {st:'busy'|'list'|'found'|'none'|'err', msg, q, list:[food], f:food, code}
+// A barcode as digits only, with 12-digit UPC codes made 13 (a leading 0) so both spellings match; '' when it isn't one
+function bcNorm(v){let d=String(v??'').replace(/\D/g,'');if(d.length==12)d='0'+d;return /^\d{8,14}$/.test(d)?d:''}
+// "2 tbsp (32 g)" -> {amt:2, u:'tbsp'}: the label's kitchen measure, or null when the serving is only a weight
+function kitchenSize(t){const m=/^\s*(\d+(?:\.\d+)?(?:\/\d+)?)\s*([a-z][a-z .]*?)\s*(?:\(|,|$)/i.exec(String(t||''));if(!m)return null;
+ const [a,b]=m[1].split('/'),amt=b?num(a)/num(b):num(a),u=m[2].trim().toLowerCase();return amt>0&&u&&!WUNIT[u]&&!/^(ml|l|kg|mg)$/.test(u)?{amt,u}:null}
+// A My foods entry made from an Open Food Facts product, or null when it has no name or calories. One serving is the
+// label's serving (its kitchen measure when it has one, else its weight, so it logs by weight), or 100 g without one.
+function offFood(p){if(!p)return null;
+ const n=String(p.product_name_en||p.product_name||'').trim().replace(/\s+/g,' ').slice(0,80);
+ let br=Array.isArray(p.brands)?p.brands[0]:String(p.brands||'').split(',')[0];br=String(br||'').replace(/^[a-z]{2}:/,'').trim().replace(/\b\w/g,c=>c.toUpperCase()).slice(0,40);
+ const N=p.nutriments||{},sq=num(p.serving_quantity),su=String(p.serving_quantity_unit||'g').toLowerCase(),srv=sq>0&&(su=='g'||su=='ml'),per=srv?sq:100;
+ const v=k=>{const a=N[k+'_serving'];if(srv&&a!=null&&a!==''&&isFinite(+a))return +a;const h=N[k+'_100g'];return h==null||h===''||!isFinite(+h)?null:+h*per/100};
+ let cal=v('energy-kcal');if(cal==null){const kj=v('energy');if(kj!=null)cal=kj/4.184}
+ if(!n||cal==null||!(cal>=0)||cal>5000)return null;
+ const ch=v('cholesterol'),nu=cleanNu({p:v('proteins'),c:v('carbohydrates'),fat:v('fat'),sg:v('added-sugars'),sf:v('saturated-fat'),ch:ch==null?null:ch*1000,fb:v('fiber')});
+ const k=srv&&kitchenSize(p.serving_size),f={id:uid('f'),n,cal:Math.round(cal)};
+ if(k){f.amt=Math.round(k.amt*100)/100;f.u=k.u}else if(srv&&su=='ml'){f.amt=Math.round(per*10)/10;f.u='ml'}else{f.amt=Math.round(per*10)/10;f.u='g'}
+ if(br)f.br=br;if(nu)f.nu=nu;const bc=bcNorm(p.code);if(bc)f.bc=bc;return f}
+// Gets JSON from Open Food Facts, giving up after 12 seconds
+async function offGet(url){const r=await fetch(url,{signal:AbortSignal.timeout?AbortSignal.timeout(12e3):undefined});if(!r.ok&&r.status!=404)throw new Error('HTTP '+r.status);return r.json()}
+const OFFLINE='No connection. Foods you’ve scanned before still work offline; new ones need the internet the first time.';
+// Looks a barcode up: in My foods first (logs it straight away), then on Open Food Facts (shows what was found)
+async function lookupCode(raw){const c=bcNorm(raw);if(!c){LK={st:'err',msg:'That isn’t a barcode number. It has 8 to 14 digits.'};R();return}
+ const have=S.foods.find(f=>f&&!isRec(f)&&f.bc==c);if(have){LK=null;pickF(have,true);return}
+ if(navigator.onLine===false){LK={st:'err',msg:OFFLINE};R();return}
+ LK={st:'busy',msg:'Looking up barcode '+c+'…'};R();
+ try{const j=await offGet(`https://world.openfoodfacts.org/api/v2/product/${c}.json?fields=${OFF_FIELDS}`);if(!LK||LK.st!='busy')return;
+  const f=j&&j.status==1&&offFood({...j.product,code:c});LK=f?{st:'found',f}:{st:'none',code:c}}
+ catch(e){if(!LK||LK.st!='busy')return;LK={st:'err',msg:navigator.onLine===false?OFFLINE:'Couldn’t reach Open Food Facts. Try again in a moment.'}}
+ R()}
+// Searches Open Food Facts for the words in the food box
+async function lookupSearch(){const q=FN.trim();if(q.length<2){SFL='Type a food name first, then tap Search online.';SFE=1;R();$('#fn')?.focus();return}
+ if(navigator.onLine===false){LK={st:'err',msg:OFFLINE};R();return}
+ LK={st:'busy',msg:`Searching Open Food Facts for “${q}”…`};R();
+ try{const j=await offGet(`https://search.openfoodfacts.org/search?q=${encodeURIComponent(q)}&langs=en&page_size=15&fields=${OFF_FIELDS}`);if(!LK||LK.st!='busy')return;
+  const list=((j&&j.hits)||[]).map(offFood).filter(Boolean).slice(0,10);LK=list.length?{st:'list',q,list}:{st:'err',msg:`Nothing found for “${q}”. Try other words, or scan the barcode.`}}
+ catch(e){if(!LK||LK.st!='busy')return;LK={st:'err',msg:navigator.onLine===false?OFFLINE:'Couldn’t reach Open Food Facts. Try again in a moment.'}}
+ R()}
+// One line under a found food: its serving, then protein, carbs and fat when the label has them
+const lkSub=f=>[foodSub(f),...['p','c','fat'].filter(k=>f.nu&&f.nu[k]!=null).map(k=>(NU.find(x=>x[0]==k)[1])+' '+f.nu[k]+' g')].filter(Boolean).join(' \u00b7 ');
+// The lookup panel, shown on the Add tab in place of the food form
+function lkView(m){const L=LK,back='<button class="btn g bd" data-a="lkCancel">Cancel</button>';
+ if(L.st=='busy')return `<p class="mu lkm" role="status">${esc(L.msg)}</p><div class="btns">${back}</div>`;
+ if(L.st=='err')return `<p class="lkm" role="alert">${esc(L.msg)}</p><div class="btns">${back}</div>`;
+ if(L.st=='none')return `<p class="lkm" role="alert">Barcode ${esc(L.code)} isn’t in Open Food Facts yet.</p><p class="mu" style="margin:0">Enter it from the label once, and the next scan finds it in My foods.</p><div class="btns"><button class="btn" data-a="lkNew">Enter it from the label</button>${back}</div>`;
+ if(L.st=='list')return `<p class="mu lkm">Open Food Facts results for “${esc(L.q)}”. Tap one to check it.</p><div class="lkl">${L.list.map((f,i)=>`<div class="fi"><button class="fb" data-a="lkPick" data-i="${i}"><span class="fn">${esc(f.n)}<small class="rsub">${esc([(f.br||'').trim(),sizeTxt(f)].filter(Boolean).join(' \u00b7 '))}</small></span><span class="fc">${fmt(f.cal)} cal</span></button></div>`).join('')}</div><div class="btns">${back}</div>`;
+ const f=L.f,dup=S.foods.find(x=>x&&!isRec(x)&&fkey(x.n,x.br)==fkey(f.n,f.br));
+ return `<div class="lkf"><div class="sec">Found on Open Food Facts</div><b class="lkn">${esc(f.n)}</b><div class="mu">${esc(lkSub(f))}</div><div class="lkc"><b>${fmt(f.cal)}</b> cal per ${esc(sizeTxt(f)||'serving')}</div>
+ <p class="mu" style="margin:0">${dup?'It’s already in My foods; adding uses that one.':'Adding also saves it to My foods, with its barcode.'} Check it against the label: shared data can have mistakes.</p></div>
+ <div class="btns"><button class="btn" data-a="lkAdd">Add to ${m.n}</button><button class="btn g bd" data-a="lkEdit">Edit first</button></div><div class="btns" style="margin-top:4px">${L.list?'<button class="btn g bd" data-a="lkBack">Back to results</button>':''}${back}</div>`}
+
+// The camera scanner: a full-screen layer outside the redrawn page (a redraw would cut off the camera), reading
+// barcodes with the browser's BarcodeDetector. Where there is no camera or no BarcodeDetector, the number can be typed.
+let SC=null;   // {st: camera stream, tm: read timer, back: element to focus after}
+async function scanOpen(){scanClose();LK=null;R();
+ const el=document.createElement('div');el.id='scan';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Scan a barcode');
+ el.innerHTML=`<div class="scw"><video id="scv" playsinline muted aria-hidden="true"></video><div class="scf" aria-hidden="true"></div></div>
+ <div class="scp card"><p id="scm" class="mu" role="status" style="margin:0 0 10px">Starting the camera…</p>
+ <label class="fl"><span class="sec">Or type the number under the barcode</span><span class="row"><input id="scn" type="text" inputmode="numeric" autocomplete="off" placeholder="Like 041220917358"><button class="btn" data-a="scGo">Look up</button></span></label>
+ <button class="btn g bd wide" data-a="scCancel" style="margin-top:8px">Cancel</button></div>`;
+ document.body.appendChild(el);SC={st:null,tm:0,back:document.activeElement};
+ const msg=t=>{const m=$('#scm');if(m)m.textContent=t},nocam=t=>{el.classList.add('nocam');msg(t);$('#scn')?.focus()};
+ if(!('BarcodeDetector' in window)||!navigator.mediaDevices?.getUserMedia){nocam('This browser can’t read barcodes with the camera. Type the number instead.');return}
+ let det;try{const want=['ean_13','ean_8','upc_a','upc_e'],have=await BarcodeDetector.getSupportedFormats();det=new BarcodeDetector({formats:want.filter(x=>have.includes(x))})}catch(e){nocam('This browser can’t read barcodes with the camera. Type the number instead.');return}
+ try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});if(!SC){st.getTracks().forEach(t=>t.stop());return}SC.st=st;
+  const v=$('#scv');v.srcObject=st;await v.play();msg('Point the camera at the barcode.');$('[data-a=scCancel]')?.focus();
+  const tick=async()=>{if(!SC)return;try{const r=await det.detect(v);const c=r.map(x=>bcNorm(x.rawValue)).find(Boolean);if(c&&SC){window.Feedback&&Feedback.hap&&Feedback.hap('success');scanClose();lookupCode(c);return}}catch(e){}if(SC)SC.tm=setTimeout(tick,200)};tick()}
+ catch(e){nocam(e&&e.name=='NotAllowedError'?'The camera isn’t allowed for this app. Allow it in the browser’s site settings, or type the number.':'Couldn’t start the camera. Type the number instead.')}}
+function scanClose(){if(!SC)return;clearTimeout(SC.tm);SC.st&&SC.st.getTracks().forEach(t=>t.stop());const b=SC.back;SC=null;$('#scan')?.remove();if(b&&document.body.contains(b))b.focus()}
 
 // ---- Recipe editor (shown in the My foods tab) ----
 let RE=null,RQ='',RERR='';
@@ -927,15 +1017,19 @@ function vAdd(){const m=mealOf(SM),isX=SM=='x',isW=SM=='w',kind=isW?'w':isX?'x':
  ${kseg}${xForm()}</section>`;
  return `<section class="card form" style="--mc:${m.c}"><div class="shd"><div><b>Add food</b><div class="mu">${dayLabel(D)} \u00b7 ${m.n} so far ${fmt(mealTot(D,SM))} cal</div></div></div>
  ${kseg}<div class="seg mseg">${MEALS.map(x=>`<button class="${SM==x.k?'on':''}" style="--mc:${x.c}" data-a="sm" data-m="${x.k}">${x.n}</button>`).join('')}</div>
- ${WG?wgForm(m):`<div class="row"><input id="fn" type="text" placeholder="Type a food, or tap one below" autocomplete="off" value="${esc(FN)}"><input id="fc" class="a" type="number" inputmode="numeric" placeholder="Cal" value="${esc(FC)}"></div>
+ ${LK?lkView(m):WG?wgForm(m):`<div class="row"><input id="fn" type="text" placeholder="Type a food, or tap one below" autocomplete="off" value="${esc(FN)}"><input id="fc" class="a" type="number" inputmode="numeric" placeholder="Cal" value="${esc(FC)}"></div>
  <div class="row"><span class="mu">Servings</span><div class="step"><button data-a="q" data-n="-0.5" aria-label="Fewer servings">\u2212</button><input id="fq" class="qin" type="number" inputmode="decimal" step="any" value="${qf(Q)}" aria-label="Servings"><button data-a="q" data-n="0.5" aria-label="More servings">+</button></div><label class="sv"><input type="checkbox" id="fsave"> Save to My foods</label></div>
- <button class="btn wide" data-a="addF">Add to ${m.n}</button>`}<div class="sflash${SFE?' err':''}" aria-live="polite">${esc(SFL)}</div></section>
+ <button class="btn wide" data-a="addF">Add to ${m.n}</button>
+ <div class="btns lkb"><button class="btn g bd" data-a="lkScan">${ICBC}Scan barcode</button><button class="btn g bd" data-a="lkSearch">${ICSR}Search online</button></div>`}<div class="sflash${SFE?' err':''}" aria-live="polite">${esc(SFL)}</div></section>
  <section class="card" style="--mc:${m.c}"><div id="sl">${sheetList()}</div></section>`}
 // Open the Add tab, set to a meal (or exercise); the + button with no meal picks one by the time of day
 let XSUB=0;   // Exercise was picked from Food on the Add tab, so Back returns to Food
-function openAdd(k){XSUB=0;WG=null;SM=k||defMeal();LM=SM=='x'||SM=='w'?defMeal():SM;WL='';WFL='';WFE=0;XN=XH='';XL=1;FN=FC='';Q=1;SFL='';SFE=0;if(T=='add'){R();scrollTo({top:0,behavior:'smooth'})}else goTab('add')}
+function openAdd(k){XSUB=0;WG=null;LK=null;SM=k||defMeal();LM=SM=='x'||SM=='w'?defMeal():SM;WL='';WFL='';WFE=0;XN=XH='';XL=1;FN=FC='';Q=1;SFL='';SFE=0;if(T=='add'){R();scrollTo({top:0,behavior:'smooth'})}else goTab('add')}
 // The DOM diff never overwrites the focused field, so clear the entry boxes directly
 function clearEntry(){FN='';FC='';Q=1;['#fn','#fc'].forEach(s=>{const e=$(s);if(e)e.value=''});const fq=$('#fq');if(fq)fq.value='1';const s=$('#fsave');if(s)s.checked=false}
+// Logs a food from the list (sv: it is a saved one), or opens the weigh panel for a food measured in g or oz
+function pickF(f,sv){const s=wtOf(f);if(s){WG={n:f.n,cal:num(f.cal),meta:{...metaOf(f),fid:sv?f.id:''},s,u:s.u,w:''};SFL='';SFE=0;R();scrollTo({top:0,behavior:'smooth'});setTimeout(()=>$('#wgw')?.focus(),80);return}
+ sheetLog(f.n,f.cal,{...(isRec(f)?{}:metaOf(f)),fid:sv?f.id:''})}
 function sheetLog(n,cal,meta){const q=Q,name=q==1?n:`${n} (${qf(q)} servings)`,total=num(cal)*q,d=D,k=SM,it=logItem(d,k,n,total,1,Object.assign({},meta,{q,per:num(cal)}));
  clearEntry();SFL=`Added ${name} to ${mealOf(k).n}`;SFE=0;save();R();toast(`Added ${name} \u00b7 ${fmt(total)} cal`,()=>unlog(d,k,it.id))}
 
@@ -973,10 +1067,21 @@ const ACT={
   if(!(c>0)){const m=n&&S.foods.find(f=>f.n.toLowerCase()==n.toLowerCase());if(m){sheetLog(m.n,m.cal,{...(isRec(m)?{}:metaOf(m)),fid:m.id});return}SFL='Enter the calories for one serving.';SFE=1;R();$('#fc')?.focus();return}
   let fid='';if($('#fsave')?.checked&&n&&!S.foods.some(f=>f.n.toLowerCase()==n.toLowerCase())){fid=uid('f');S.foods.unshift({id:fid,n,cal:Math.round(c)})}
   sheetLog(n||'Food',c,fid?{fid}:null)},
- pick:d=>{const {top,saved,rec}=matches(),e=d.src=='t'&&top[+d.i],f=e?e.f:(d.src=='s'?saved:rec)[+d.i],sv=e?e.sv:d.src=='s';if(!f)return;
-  // A food measured in g or oz opens the weigh panel instead of logging straight away
-  const s=wtOf(f);if(s){WG={n:f.n,cal:num(f.cal),meta:{...metaOf(f),fid:sv?f.id:''},s,u:s.u,w:''};SFL='';SFE=0;R();scrollTo({top:0,behavior:'smooth'});setTimeout(()=>$('#wgw')?.focus(),80);return}
-  sheetLog(f.n,f.cal,{...(isRec(f)?{}:metaOf(f)),fid:sv?f.id:''})},
+ pick:d=>{const {top,saved,rec}=matches(),e=d.src=='t'&&top[+d.i],f=e?e.f:(d.src=='s'?saved:rec)[+d.i],sv=e?e.sv:d.src=='s';if(!f)return;pickF(f,sv)},
+ // Food lookup (scan and search online)
+ lkScan:()=>scanOpen(),
+ lkSearch:()=>{FN=$('#fn')?.value??FN;lookupSearch()},
+ lkCancel:()=>{LK=null;R();$('[data-a=lkScan]')?.focus()},
+ lkPick:d=>{const f=LK&&LK.list&&LK.list[+d.i];if(!f)return;LK={st:'found',f,list:LK.list,q:LK.q};R();$('[data-a=lkAdd]')?.focus()},
+ lkBack:()=>{if(LK&&LK.list){LK={st:'list',q:LK.q,list:LK.list};R()}},
+ // Saves the found food to My foods (or uses the one already there), then logs it like tapping a saved food
+ lkAdd:()=>{const f=LK&&LK.f;if(!f)return;let g=S.foods.find(x=>x&&!isRec(x)&&fkey(x.n,x.br)==fkey(f.n,f.br));
+  if(g){if(f.bc&&!g.bc)g.bc=f.bc}else{g={...f,id:uid('f')};S.foods.unshift(g);linkMatching(g)}
+  LK=null;save();pickF(g,true)},
+ lkEdit:()=>{const f=LK&&LK.f;if(!f)return;LK=null;FE={id:null,n:f.n,br:f.br||'',cal:f.cal,amt:f.amt??'',u:f.u||'',nu:{...(f.nu||{})},bc:f.bc||''};FERR='';UE=0;goTab('foods')},
+ lkNew:()=>{const c=LK&&LK.code;LK=null;FE={id:null,n:FN.trim(),br:'',cal:'',amt:'',u:'',nu:{},bc:c||''};FERR='';UE=0;goTab('foods');setTimeout(()=>$('#fen')?.focus(),80)},
+ scGo:()=>{const v=$('#scn')?.value||'';if(!bcNorm(v)){const m=$('#scm');if(m)m.textContent='That isn’t a barcode number. It has 8 to 14 digits.';$('#scn')?.focus();return}scanClose();lookupCode(v)},
+ scCancel:()=>scanClose(),
  // Weigh panel: say whether the number is g or oz (what's typed stays), log the weight as servings, or go back to the list
  wgU:d=>{if(!WG||WG.u==d.v)return;WG.u=d.v;R();$('#wgw')?.focus()},
  wgAdd:()=>{if(!WG)return;const g=wgGrams();if(!(g>0&&g<=5000)){SFL='Enter the weight you’re having.';SFE=1;R();$('#wgw')?.focus();return}
@@ -996,7 +1101,8 @@ const ACT={
  delItem:d=>{const a=items(D,d.m),i=+d.i,[x]=a.splice(i,1),day=D;if(!x)return;save();R();toast(`Deleted “${x.n}”`,()=>{items(day,d.m).splice(i,0,x);save();R()},'del')},
  copyY:d=>{const y=items(addDays(D,-1),d.m),day=D,ids=y.map(x=>logItem(day,d.m,x.n,x.cal,1,x).id);save();R();toast(`Copied ${y.length} item${y.length==1?'':'s'}`,()=>{const a=items(day,d.m);ids.forEach(id=>{const i=a.findIndex(x=>x.id==id);if(i>=0)a.splice(i,1)});save();R()})},
  newFood:()=>{FE={id:null,n:'',br:'',cal:'',amt:'',u:'',nu:{}};FERR='';UE=0;R();scrollTo(0,0);setTimeout(()=>$('#fen')?.focus(),80)},
- editFood:d=>{const f=S.foods[+d.i];if(!f||isRec(f))return;FE={id:f.id,n:f.n||'',br:f.br||'',cal:f.cal,amt:num(f.amt)>0?f.amt:'',u:f.u||'',nu:{...(f.nu||{})}};FERR='';UE=0;R();scrollTo(0,0)},
+ editFood:d=>{const f=S.foods[+d.i];if(!f||isRec(f))return;FE={id:f.id,n:f.n||'',br:f.br||'',cal:f.cal,amt:num(f.amt)>0?f.amt:'',u:f.u||'',nu:{...(f.nu||{})},bc:f.bc||''};FERR='';UE=0;R();scrollTo(0,0)},
+ feNoBc:()=>{FE.bc='';R()},
  feCancel:()=>{FE=null;FERR='';UE=0;R();scrollTo(0,0)},
  feSave:()=>{const n=(FE.n||'').trim(),br=(FE.br||'').trim(),cs=String(FE.cal).trim(),c=parseFloat(cs),as=String(FE.amt).trim(),a=parseFloat(as);
   if(!n){FERR='Give the food a name.';R();$('#fen')?.focus();return}
@@ -1005,7 +1111,7 @@ const ACT={
   const bad=Object.entries(FE.nu).find(([k,v])=>String(v).trim()!==''&&!(parseFloat(v)>=0));if(bad){FERR=NU.find(x=>x[0]==bad[0])[1]+' should be a number of 0 or more, or leave it blank.';R();$('[data-nu='+bad[0]+']')?.focus();return}
   if(S.foods.some(f=>f.id!=FE.id&&fkey(f.n,f.br)==fkey(n,br))){FERR=`${n}${br?' ('+br+')':''} is already in My foods.`;R();return}
   let f=FE.id&&S.foods.find(x=>x.id==FE.id);if(!f){f={id:uid('f')};S.foods.unshift(f)}
-  const isNew=!FE.id;f.n=n;f.cal=Math.round(c);if(br)f.br=br;else delete f.br;if(as!=='')f.amt=a;else delete f.amt;const u=(FE.u||'').trim();if(u)f.u=u;else delete f.u;{const nu=cleanNu({...(f.nu||{}),...FE.nu});if(nu)f.nu=nu;else delete f.nu}
+  const isNew=!FE.id;f.n=n;f.cal=Math.round(c);if(br)f.br=br;else delete f.br;if(as!=='')f.amt=a;else delete f.amt;const u=(FE.u||'').trim();if(u)f.u=u;else delete f.u;if(FE.bc)f.bc=FE.bc;else delete f.bc;{const nu=cleanNu({...(f.nu||{}),...FE.nu});if(nu)f.nu=nu;else delete f.nu}
   if(isNew)linkMatching(f);syncRecipes();const ch=syncLogged();
   FE=null;FERR='';UE=0;save();R();scrollTo(0,0);toast(`Saved ${n}${ch?` \u00b7 updated ${ch} logged entr${ch==1?'y':'ies'}`:''}`)},
  // My foods: search, sort and clean-up
@@ -1057,7 +1163,7 @@ const ACT={
   RE=null;RERR='';save();R();scrollTo(0,0);toast(`Saved ${n} \u00b7 ${fmt(tot)} cal${ch?` \u00b7 updated ${ch} logged`:''}`)},
  reDel:()=>{const i=S.foods.findIndex(x=>x.id==RE.id);RE=null;RERR='';if(i<0){R();return}const [x]=S.foods.splice(i,1);save();R();scrollTo(0,0);toast(`Deleted “${x.n}”`,()=>{S.foods.splice(i,0,x);save();R()},'del')},
  reCancel:()=>{RE=null;RERR='';R();scrollTo(0,0)},
- kind:d=>{WG=null;if(d.v=='x'||d.v=='w'){if(SM!='x'&&SM!='w'){LM=SM;XSUB=1}SM=d.v}else{SM=LM||defMeal();XSUB=0}SFL='';SFE=0;WFL='';WFE=0;R()},
+ kind:d=>{WG=null;LK=null;if(d.v=='x'||d.v=='w'){if(SM!='x'&&SM!='w'){LM=SM;XSUB=1}SM=d.v}else{SM=LM||defMeal();XSUB=0}SFL='';SFE=0;WFL='';WFE=0;R()},
  xq:d=>{XN=XN==d.v?'':d.v;R()},
  xl:d=>{XL=+d.v;R()},
  addX:()=>{const h=parseFloat(XH);if(!(h>0&&h<=24)){SFL='Enter how many hours, like 0.5 or 1.25.';SFE=1;R();$('#xh')?.focus();return}
@@ -1093,6 +1199,7 @@ document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
  if(t.type=='checkbox'&&t.checked&&t.isConnected){t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop');setTimeout(()=>t.classList.remove('pop'),320)}
  if(t.id=='fq'){t.value=qf(Q);return}if(d.p&&d.t)up(d.p,t.type=='checkbox'?t.checked:t.value,d.t,t);else if(d.a&&ACT[d.a])ACT[d.a](d,t)});
 document.addEventListener('input',e=>{const t=e.target;if(t.id=='fn'){FN=t.value;SFL='';patch($('#sl'),sheetList())}else if(t.id=='fc')FC=t.value;else if(t.id=='fq'){const v=parseFloat(t.value);if(v>0&&v<=50){Q=v;patch($('#sl'),sheetList())}}else if(t.id=='wgw'){if(WG){WG.w=t.value;SFL='';patch($('#wgp'),wgPrev())}}else if(t.id=='xn')XN=t.value;else if(t.id=='wl'||t.id=='wa')WL=t.value;else if(t.id=='wd')WD=t.value;else if(t.id=='xh'){XH=t.value;patch($('#xp'),xPrev())}else if(t.matches('textarea.nm')){if(/\n/.test(t.value))t.value=t.value.replace(/\n+/g,' ');fit(t)}else if(t.id=='ren'){if(RE)RE.n=t.value}else if(FE&&t.id=='fen')FE.n=t.value;else if(FE&&t.id=='feb')FE.br=t.value;else if(FE&&t.id=='fec')FE.cal=t.value;else if(FE&&t.id=='fea')FE.amt=t.value;else if(FE&&t.id=='feu')FE.u=t.value;else if(FE&&t.dataset.nu){FE.nu[t.dataset.nu]=t.value}else if(t.id=='req'){RQ=t.value;patch($('#rel'),reList())}else if(t.id=='fsq'){FQ=t.value;FSHOW=PAGE;paintFL()}});
+document.addEventListener('keydown',e=>{if(SC&&e.key=='Escape'){e.preventDefault();scanClose();return}if(e.key=='Enter'&&e.target.id=='scn'){e.preventDefault();ACT.scGo();return}});
 document.addEventListener('keydown',e=>{const id=e.target.id;if(e.key=='Enter'&&e.target.classList&&e.target.classList.contains('qin')){e.preventDefault();e.target.blur()}else if(e.key=='Enter'&&id=='wgw'){e.preventDefault();ACT.wgAdd()}else if(e.key=='Enter'&&id=='unew'){e.preventDefault();ACT.unitAdd()}else if(e.key=='Enter'&&/^fe[nbca]$/.test(id)){e.preventDefault();e.target.blur()}else if(e.key=='Enter'&&id=='ren'){e.preventDefault();e.target.blur()}else if(e.key=='Enter'&&id=='req'){e.preventDefault();const f=reMatches()[0];if(f)ACT.reAdd({id:f.id})}else if(e.key=='Enter'&&(id=='ron'||id=='roc')){e.preventDefault();ACT.reOne()}else if(e.key=='Enter'&&e.target.matches('textarea.nm')){e.preventDefault();e.target.blur()}else if(e.key=='Enter'&&(e.target.id=='xn'||e.target.id=='xh')){e.preventDefault();ACT.addX()}else if(e.key=='Enter'&&id=='wl'){e.preventDefault();ACT.wLog()}else if(e.key=='Enter'&&id=='wa'){e.preventDefault();ACT.wAdd()}else if(e.key=='Enter'&&e.target.dataset&&e.target.dataset.a=='wEdit'){e.preventDefault();e.target.blur()}else if(e.key=='Enter'&&(e.target.id=='fn'||e.target.id=='fc')){e.preventDefault();ACT.addF()}else if(e.key=='Enter'&&e.target.closest('.obin')){e.preventDefault();obNext()}});
 document.addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.o;if(k!=null)O[k]=e.target.open},true);
 
@@ -1165,7 +1272,7 @@ addEventListener('popstate',e=>{if(HPOP){HPOP=0;navSync();return}
  const to=Math.max(0,(e.state&&e.state.nav)||0);if(to>HD){HD=to;navSync();return}   // Forward: undo it
  let n=HD-to;HD=to;while(n-->0&&navDepth()>0)navUp();navSync()});
 ['pointerup','touchend','keydown'].forEach(t=>addEventListener(t,()=>setTimeout(navSync),true));   // catch layers opened by a long press
-function goTab(id){if(id==T){scrollTo({top:0,behavior:'smooth'});return}if(id!='foods'){RE=null;RERR='';FE=null;FERR='';UE=0;FCL=0;FSEL.clear()}if(id!='add')WG=null;const o=TABS.map(t=>t[0]).concat('more'),dir=o.indexOf(id)>o.indexOf(T)?1:-1;T=id;R();scrollTo(0,0);slideIn(dir)}
+function goTab(id){if(id==T){scrollTo({top:0,behavior:'smooth'});return}if(id!='foods'){RE=null;RERR='';FE=null;FERR='';UE=0;FCL=0;FSEL.clear()}if(id!='add'){WG=null;LK=null}const o=TABS.map(t=>t[0]).concat('more'),dir=o.indexOf(id)>o.indexOf(T)?1:-1;T=id;R();scrollTo(0,0);slideIn(dir)}
 
 // ---- Nav highlight: place the pill on tab `a`, or part-way (p = 0..1) toward tab `b` while swiping ----
 function hlBox(id){const nav=$('#nav'),b=nav.querySelector(`button[data-id="${id}"]`);if(!b)return null;const n=nav.getBoundingClientRect(),br=b.getBoundingClientRect(),q=id=='add',ic=b.querySelector('.ni'),r=ic?ic.getBoundingClientRect():br;

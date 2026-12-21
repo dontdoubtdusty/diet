@@ -12,6 +12,7 @@ A simple calorie tracker that runs in your browser. It's part of the Big apps, a
 - Logging food by weight: give a saved food a serving size in grams or ounces (like 100 g), then pick it on the Add tab and enter what it weighs. You can type grams or ounces either way, and the weight stays editable on Today.
 - Logging exercise, with calories burned estimated from duration and intensity
 - Weight tracking on the Goal tab: log weigh-ins (or add one from the Add tab), see a trend chart against your goal, and edit your history. Your latest weigh-in becomes your current weight, so your daily target stays up to date.
+- Scan a food's barcode or search for it online (**Scan barcode** and **Search online** on the Add tab). New foods come from [Open Food Facts](https://world.openfoodfacts.org), a free, open food database, with their calories, serving and nutrients; adding one saves it to My foods with its barcode, so scanning it again logs it at once, even offline. Where the camera can't read barcodes, type the number under it. Food data is shared and can have mistakes, so check it against the label.
 - Saved foods and recipes, so you can log something with one tap. On My foods you can search, sort (newest, A–Z, most used), filter, and clean up foods you haven't logged in 90+ days
 - A 7-day chart showing how each day compared with your target
 - Light, dark and automatic themes, plus a Day/Night option that switches to dark at 6pm and back to light at 6am
@@ -40,7 +41,7 @@ Once it's installed, it opens full screen with its own icon and works without an
 | `guard.js` | Asks the browser to keep the saved data, and keeps a short log of problems shown in Settings (shared by the Big apps) |
 | `feedback.js` | Haptic ticks and button press feedback (shared by all the Big apps) |
 | `manifest.webmanifest` | The app's name, colors and icons, used when it's installed |
-| `sw.js` | Saves a copy of the app so it opens offline |
+| `sw.js` | Saves a copy of the app so it opens offline (food lookups are never cached; their answers are saved in My foods) |
 | `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | The app icon at each size browsers and phones ask for |
 
 **When you update the app:** nothing extra to do. Installed copies load the newest files whenever they're online and use the saved copy only when offline.
@@ -53,6 +54,8 @@ Each website address keeps its own separate storage, so your log doesn't follow 
 
 - **Backup:** go to **Settings → Share backup** (or **Download backup**) in the old place, then **Import backup file** in the new one.
 - **Sync:** sign in under **Settings → Sync across devices** on each device. Your log is then also kept in the Big apps' Firebase database under your account. Sync is off until you sign in.
+
+Scanning and searching send only the barcode number or the words you typed to Open Food Facts (world.openfoodfacts.org and search.openfoodfacts.org), nothing about you. A scanned food keeps its barcode in My foods (`bc`, 8 to 14 digits, with a leading 0 added to 12-digit UPC codes; data version 9, 0.52.0).
 
 Nutrients (protein, carbs, fat and the optional sugar and cholesterol numbers) are saved with each food and copied onto what you log. Saves from before version 0.51.0 have none, so the Nutrients card stays hidden until you add some.
 

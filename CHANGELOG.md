@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.52.0 (2026-12-21)
+- **Scan barcode** on the Add tab: point the phone's camera at a food's barcode. A food you've scanned before is logged straight away, even offline. A new one is looked up on Open Food Facts, a free food database, and shows its calories, serving, protein, carbs and fat; **Add** saves it to My foods with its barcode and logs it, or **Edit first** lets you fix it.
+- **Search online** on the Add tab: type a food and look it up on Open Food Facts, then pick the right product.
+- Where the camera can't read barcodes, or isn't allowed, you can type the number under the barcode instead.
+- A barcode that isn't in Open Food Facts opens a new food for you to fill in from the label, and the next scan finds it.
+- A food in My foods shows its barcode, with a button to remove it.
+- If you sync, update the app on your other devices too: an older version stops syncing until it is updated.
+
 ## 0.51.0 (2026-12-21)
 - Protein, carbs and fat: give a food its numbers from the label (My foods, under Nutrition per serving), and every serving you log counts them. Recipes add up their ingredients.
 - A Nutrients card on Today shows the day's protein, carbs and fat, with each one's share of your calories. If some foods have no numbers yet, it says how many were counted.
