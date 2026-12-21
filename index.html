@@ -23,13 +23,14 @@
    Color: each tab has its own accent (--pc/--pc2, set in R()); meals keep their citrus colors (lemon, lime, tangerine, grapefruit). */
 :root{color-scheme:light;--bg:#fef8f3;--card:#ffffff;--fld:#fef2e7;--tx:#342114;--mu:#856958;--bd:#fde8d7;
  --lemon:#e0a800;--lime:#00a83a;--tang:#f27a12;--ex:#4a9bff;--grape:#e8333f;--ac:#3d4651;--neg:#d92f48;--wt:#7b2ff0;
- --pc:#ac570d;--pc2:#ca2c37;--brand:#ac570d;--gl:10%;--tst:#342114;--fast:.16s;
+ --pc:#ac570d;--pc2:#ca2c37;--pt:#ac570d;--brand:#ac570d;--gl:10%;--tst:#342114;--fast:.16s;
  --sh:0 1px 2px rgba(110,50,0,.06),0 10px 24px -14px rgba(130,60,0,.30);
  --fd:'Fredoka','Nunito',system-ui,sans-serif;--bounce:cubic-bezier(.34,1.56,.64,1)}
-:root[data-theme="dark"]{color-scheme:dark;--ex:#4a9bff;--bg:#1f1815;--card:#2b2320;--fld:#382e2a;--tx:#fef7f1;--mu:#b49889;--bd:#473933;--lemon:#ffd43b;--lime:#2fd36b;--tang:#ffa24a;--grape:#ff6b6b;--ac:#c9d1da;--neg:#ff6b7c;--wt:#a66bff;--brand:#ffa24a;--sh:0 10px 24px -16px rgba(0,0,0,.75);--gl:20%;--tst:#473933}
+:root[data-theme="dark"]{color-scheme:dark;--ex:#4a9bff;--bg:#1f1815;--card:#2b2320;--fld:#382e2a;--tx:#fef7f1;--mu:#b49889;--bd:#473933;--lemon:#ffd43b;--lime:#2fd36b;--tang:#ffa24a;--grape:#ff6b6b;--ac:#c9d1da;--neg:#ff6b7c;--wt:#a66bff;--brand:#ffa24a;--pt:#ffa24a;--sh:0 10px 24px -16px rgba(0,0,0,.75);--gl:20%;--tst:#473933}
 /* Big apps palette block: copied whole from claude/kit/mobile/big-apps-colors.md in the GitHub root */
-:root{--hR:#ca2c37;--hO:#ac570d;--hY:#7a5a00;--hG:#007e2c;--hB:#1d68d3;--hV:#7b2ff0;--sR:#ff6b6b;--sO:#ffa24a;--sY:#ffd43b;--sG:#2fd36b;--sB:#4a9bff;--sV:#a66bff;--dn:#3d4651}
-:root[data-theme="dark"]{--dn:#c9d1da}
+:root{--hR:#ca2c37;--hO:#ac570d;--hY:#7a5a00;--hG:#007e2c;--hB:#1d68d3;--hV:#7b2ff0;--sR:#ff6b6b;--sO:#ffa24a;--sY:#ffd43b;--sG:#2fd36b;--sB:#4a9bff;--sV:#a66bff;--dn:#3d4651;--fr:#3d4651;--fh:#ffffff;--tR:#ca2c37;--tO:#ac570d;--tY:#7a5a00;--tG:#007e2c;--tB:#1d68d3;--tV:#7b2ff0}
+:root[data-theme="dark"]{--dn:#c9d1da;--fr:#c9d1da;--fh:#171b20;--tR:#ff6b6b;--tO:#ffa24a;--tY:#ffd43b;--tG:#2fd36b;--tB:#4a9bff;--tV:#a66bff}
+:focus-visible{outline:2px solid var(--fr)!important;outline-offset:2px;box-shadow:0 0 0 2px var(--fh)!important}
 :root[data-theme="dark"] .card{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),var(--sh)}:root[data-theme="dark"] .tiles2>div{background:color-mix(in srgb,var(--pc) 14%,var(--card))}
 
 *{box-sizing:border-box}
@@ -40,7 +41,6 @@ b,.mt,.fc,.cv{font-variant-numeric:tabular-nums}
 h2,h3{font-family:var(--fd);font-weight:600;margin:0;text-wrap:balance}
 .mu{color:var(--mu);font-size:13px}
 .sec{display:block;font-size:12px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--mu);margin:4px 0 6px}
-:focus-visible{outline:3px solid color-mix(in srgb,var(--pc) 70%,transparent);outline-offset:2px}
 
 main,#peek>.pv{max-width:1100px;margin:0 auto;padding-block:12px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:12px;touch-action:pan-y}
 .vclip{overflow:hidden;width:100%}
@@ -58,12 +58,12 @@ main,#peek>.pv{max-width:1100px;margin:0 auto;padding-block:12px;padding-left:ma
 
 /* Greeting */
 .hello{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:4px 4px -2px}
-.hello b{font:600 25px/1.2 var(--fd)}.hello span{flex:none;font-size:13px;font-weight:800;color:var(--pc);background:color-mix(in srgb,var(--pc) 13%,transparent);padding:5px 12px;border-radius:99px}
+.hello b{font:600 25px/1.2 var(--fd)}.hello span{flex:none;font-size:13px;font-weight:800;color:var(--pt);background:color-mix(in srgb,var(--pc) 13%,transparent);padding:5px 12px;border-radius:99px}
 
 /* Cards: a stripe in the tab's accent along the top (meal cards use their meal color) */
 .card{background:var(--card);border:1px solid var(--bd);border-radius:22px;box-shadow:var(--sh);padding:16px;padding-top:19px;min-width:0;background-image:linear-gradient(90deg,var(--pc),var(--pc2));background-size:100% 5px;background-repeat:no-repeat;background-origin:border-box}
 .card[style*="--mc"]{background-image:linear-gradient(90deg,var(--mc),color-mix(in srgb,var(--mc) 70%,var(--pc2)))}
-.card>h2{color:var(--pc);font-size:20px;letter-spacing:-.2px;margin:0 0 10px}
+.card>h2{color:var(--pt);font-size:20px;letter-spacing:-.2px;margin:0 0 10px}
 .card>h3{font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px}
 .meals{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;align-items:start}
 
@@ -78,7 +78,7 @@ button{cursor:pointer;border:0;font:inherit}
 .danger{background:none;color:var(--neg);font-weight:700;padding:10px 4px}
 input[type=text],input[type=email],input[type=password],input[type=number],input[type=date],select,textarea{width:100%;min-width:0;padding:10px 12px;border:1px solid transparent;border-radius:12px;background:var(--fld);color:var(--tx);font:inherit;transition:border-color .15s,background .15s}
 input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-input:focus,select:focus,textarea:focus{outline:none;border-color:color-mix(in srgb,var(--pc) 60%,transparent);background:var(--card);box-shadow:0 0 0 3px color-mix(in srgb,var(--pc) 18%,transparent)}
+input:focus,select:focus,textarea:focus{border-color:color-mix(in srgb,var(--pc) 60%,transparent);background:var(--card)}
 input.a{width:86px;flex:none;text-align:right}
 textarea{height:120px;font:12px ui-monospace,monospace;margin:8px 0}
 /* Checkboxes with a little pop when ticked */
@@ -209,7 +209,7 @@ textarea.nm{flex:1 1 auto;height:auto;min-height:0;margin:0;resize:none;overflow
 
 /* Foods */
 .flist .row+.row{border-top:1px solid var(--bd)}
-.fchs{display:flex;flex-wrap:wrap;gap:6px;margin:0 2px 12px}.fch{padding:6px 12px;border-radius:999px;background:var(--fld);color:var(--tx);font-weight:700;font-size:13px}.fch.on{background:var(--ac);color:#fff}
+.fchs{display:flex;flex-wrap:wrap;gap:6px;margin:0 2px 12px}.fch{padding:6px 12px;border-radius:999px;background:var(--fld);color:var(--tx);font-weight:700;font-size:13px}.fch.on{background:var(--ac);color:var(--card)}
 .ftl{display:flex;gap:8px;align-items:center}.ftl select{width:auto;flex:none}
 .clr{display:flex;align-items:center;gap:12px;padding:8px 4px;cursor:pointer}.clr .fn{flex:1;min-width:0;font-weight:700;line-height:1.3;overflow-wrap:anywhere}.clr .fc{font-weight:800;white-space:nowrap}
 
@@ -298,7 +298,7 @@ nav .tb.on{color:var(--tc)}:root[data-theme="dark"] nav .tb.on{color:color-mix(i
 .grip:is(:active,.prs){cursor:grabbing}
 .it.dragging{opacity:.3}
 .ghostrow{position:fixed;z-index:40;pointer-events:none;background:var(--card);border-radius:10px;box-shadow:0 10px 24px rgba(16,24,40,.18),0 0 0 1px var(--bd)}
-.ghostrow .grip{opacity:1;color:var(--pc)}
+.ghostrow .grip{opacity:1;color:var(--pt)}
 .meal.drop{outline:2.5px dashed var(--mc);outline-offset:-3px}
 .dropmk{height:4px;border-radius:4px;background:var(--mc);margin:3px 0}
 body.dragging,body.dragging *{cursor:grabbing!important;-webkit-user-select:none;user-select:none}
@@ -354,7 +354,7 @@ body.dragging,body.dragging *{cursor:grabbing!important;-webkit-user-select:none
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 </style>
 
-</head><body><header class="top"><span class="tt"><svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#f27a12"/><circle cx="16" cy="16" r="12.2" fill="#ffe8d1"/><circle cx="16" cy="16" r="10.6" fill="#ffa24a"/><path d="M16 6v20M6 16h20M8.6 8.6l14.8 14.8M23.4 8.6 8.6 23.4" stroke="#ffe8d1" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#ffe8d1"/></svg><span><span class="jz">Big Skinny</span> Health <span class="ver">v0.49.0</span></span></span><button id="gear" class="gear" aria-label="Settings" data-a="gear"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+</head><body><header class="top"><span class="tt"><svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#f27a12"/><circle cx="16" cy="16" r="12.2" fill="#ffe8d1"/><circle cx="16" cy="16" r="10.6" fill="#ffa24a"/><path d="M16 6v20M6 16h20M8.6 8.6l14.8 14.8M23.4 8.6 8.6 23.4" stroke="#ffe8d1" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#ffe8d1"/></svg><span><span class="jz">Big Skinny</span> Health <span class="ver">v0.49.1</span></span></span><button id="gear" class="gear" aria-label="Settings" data-a="gear"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <div class="vclip"><main id="app"></main></div>
 <nav id="nav"></nav>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -1040,11 +1040,13 @@ let DNT=0;function dnTimer(){clearTimeout(DNT);if(S.set.theme!='daynight')return
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S&&S.set.theme=='daynight'&&document.documentElement.dataset.theme!=themeOf('daynight'))R()});   // timers pause while the phone sleeps
 const ICON={today:'<path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/>',week:'<path d="M4 20V11M10 20V5M16 20v-7M22 20H2"/>',foods:'<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/>',goal:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/><path d="M12 3v2M21 12h-2"/>'};
 const TABS=[['today','Today',vToday],['week','Week',vWeek],['add','Add',vAdd],['foods','My foods',vFoods],['goal','Goal',vGoal]];
-const tabCols=id=>TC[id]||TC.today;
+const tabCols=id=>TC[id]||TC.today,
+// Text in a tab's color: its first Ink in light mode, that hue's Soft in dark mode (fills stay Ink in both)
+SOFT={'#ca2c37':'#ff6b6b','#ac570d':'#ffa24a','#7a5a00':'#ffd43b','#007e2c':'#2fd36b','#1d68d3':'#4a9bff','#7b2ff0':'#a66bff'},tabTx=id=>{const c=tabCols(id)[0];return ROOT.dataset.theme=='dark'?SOFT[c]:c};
 let RK='',LT='';
 function R(){applyTheme();if(D>tdy())D=tdy();
  if(T!==LT){if(T=='goal'){WFL='';WFE=0;WALL=0}LT=T}   // Goal starts fresh each time you open it
- const c=tabCols(OB>=0?'today':T);ROOT.style.setProperty('--pc',c[0]);ROOT.style.setProperty('--pc2',c[1]);
+ const tid=OB>=0?'today':T,c=tabCols(tid);ROOT.style.setProperty('--pc',c[0]);ROOT.style.setProperty('--pc2',c[1]);ROOT.style.setProperty('--pt',tabTx(tid));
  document.body.classList.toggle('obm',OB>=0);
  if(OB>=0){const key='ob'+OB,full=key!==RK;RK=key;patch($('#app'),vOnboard(),full);if(full)setTimeout(()=>$('.obin select,.obin input')?.focus(),60);navSync();return}
  const key=T+(T=='foods'&&RE?':re':T=='foods'&&FE?':fe':''),full=key!==RK;RK=key;patch($('#app'),(T=='more'?vMore:TABS.find(t=>t[0]==T)[2])(),full);
@@ -1100,7 +1102,7 @@ function nbr(dir){if(T=='more')return null;const SW=SWIPE(),qi=TABS.findIndex(x=
 function mkPeek(id){let p=$('#peek');
  if(!p){p=document.createElement('div');p.id='peek';p.setAttribute('aria-hidden','true');p.inert=true;document.body.appendChild(p)}
  if(p.dataset.id==id)return p;const t=TABS.find(x=>x[0]==id);
- p.dataset.id=id;p.style.top=$('header.top').getBoundingClientRect().bottom+'px';const c=tabCols(id);p.style.setProperty('--pc',c[0]);p.style.setProperty('--pc2',c[1]);p.innerHTML=`<div class="pv">${t[2]()}</div>`;p.querySelectorAll('textarea.nm').forEach(fit);return p}
+ p.dataset.id=id;p.style.top=$('header.top').getBoundingClientRect().bottom+'px';const c=tabCols(id);p.style.setProperty('--pc',c[0]);p.style.setProperty('--pc2',c[1]);p.style.setProperty('--pt',tabTx(id));p.innerHTML=`<div class="pv">${t[2]()}</div>`;p.querySelectorAll('textarea.nm').forEach(fit);return p}
 const rmPeek=()=>{const p=$('#peek');if(p)p.remove()};
 (function(){let sx=0,sy=0,lx=0,lt=0,vx=0,ax=null,ok=false,busy=false,hero=false;const W=()=>innerWidth,nav=()=>$('#nav');
  const mv=(el,x,tr)=>{el.style.transition=tr||'none';el.style.transform=`translate3d(${x}px,0,0)`};

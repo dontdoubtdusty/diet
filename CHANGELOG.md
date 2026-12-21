@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.49.1 (2026-12-21)
+- Colors follow the new color bible rules: text in a tab's color uses a text tone, Ink in light mode and Soft in dark (the dark "cal over today" line was Ink, 3.44:1).
+- The picked filter chip on My foods uses the card color for its text, so it reads in dark mode (was white on light gray, 1.54:1).
+- One shared two-tone focus ring replaces the app's ring (the tab's color at 70%, which vanished on the colored headers) and the field glows.
+
 ## 0.49.0 (2026-12-20)
 - Big Skinny is fully orange now, its own color in the Big apps rainbow: logo, wordmark, background and the home screen icon.
 - Tabs, meals, exercise and the weight line use the shared Big apps colors; checks and "good" marks are graphite, the same in every Big app.
