@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.50.0 (2026-12-21)
+- Move a food to another meal without dragging: tap the dots next to it and pick the meal. With a keyboard, the up and down arrow keys on the dots move it, into the next meal at the ends. Undo puts it back.
+- The X, save and servings buttons on food rows take a 48 px tap, easier to hit with a thumb, and look the same as before.
+- On the Week chart, days over the target have striped bars, not just a different color.
+- Fits on a narrow phone or at 150% zoom: food rows put the calories, save and delete on a second line, the Activity buttons get their own row, and the version moves under the name instead of under the gear.
+- Text is 12 px or more: "CAL LEFT" in the ring, the bottom bar, the Add label, the Week and Goal chart numbers, and the version.
+- The over chips, the greeting name and the Delete links read more clearly in light mode; the weigh-in date box shows the focus ring.
+
 ## 0.49.1 (2026-12-21)
 - Colors follow the new color bible rules: text in a tab's color uses a text tone, Ink in light mode and Soft in dark (the dark "cal over today" line was Ink, 3.44:1).
 - The picked filter chip on My foods uses the card color for its text, so it reads in dark mode (was white on light gray, 1.54:1).
