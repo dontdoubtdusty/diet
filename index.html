@@ -200,6 +200,11 @@ textarea.nm{flex:1 1 auto;height:auto;min-height:0;margin:0;resize:none;overflow
 .ln{display:flex;justify-content:space-between;gap:8px;padding:5px 0;font-size:14px}
 .ln+.ln{border-top:1px solid var(--bd)}.ln b{white-space:nowrap}
 .note{margin:10px 0 0;padding:10px 12px;border-radius:14px;background:var(--fld);font-size:13px;font-weight:600}
+.nug{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(120px,100%),1fr));gap:8px}.nuf{display:flex;flex-direction:column;gap:2px}.nuf .mu{font-weight:700}.nui{display:flex;align-items:center;gap:6px}.nui input{width:100%;min-width:0}
+.macs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:4px}.mac{background:var(--fld);border-radius:14px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;min-width:0}.mac span{font-size:12px;font-weight:800;color:var(--mu)}.mac b{font:600 20px var(--fd)}.mac small{font-size:12px;color:var(--mu)}
+.nrow{margin-top:10px}.ntop{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:700;font-size:14px}.ntop b{font-weight:800;text-align:right}.ntop b.ov{color:var(--negt)}
+.nbar{height:8px;border-radius:99px;background:var(--fld);overflow:hidden;margin-top:4px}.nbar i{display:block;height:100%;border-radius:99px;background:var(--ac)}.nbar.gl i{background:var(--lime)}.nbar.ov i{background:var(--grape)}
+.nseg{margin-top:8px}.nown{display:flex;align-items:center;gap:8px;margin-top:8px}.nown input{width:96px}.trk{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;font-weight:800}
 .form{display:flex;flex-direction:column;gap:12px}
 .fr{display:flex;align-items:center;gap:8px}
 .fr>label{width:116px;flex:none;color:var(--mu);font-size:14px;font-weight:700}
@@ -379,7 +384,7 @@ button:where(:not(.lnk)){min-width:48px}
 .step .qin{min-height:48px;margin:-10px 0}
 </style>
 
-</head><body><header class="top"><span class="tt"><svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#f27a12"/><circle cx="16" cy="16" r="12.2" fill="#ffe8d1"/><circle cx="16" cy="16" r="10.6" fill="#ffa24a"/><path d="M16 6v20M6 16h20M8.6 8.6l14.8 14.8M23.4 8.6 8.6 23.4" stroke="#ffe8d1" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#ffe8d1"/></svg><span><span class="jz">Big Skinny</span> Health <span class="ver">v0.50.0</span></span></span><button id="gear" class="gear" aria-label="Settings" data-a="gear"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+</head><body><header class="top"><span class="tt"><svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#f27a12"/><circle cx="16" cy="16" r="12.2" fill="#ffe8d1"/><circle cx="16" cy="16" r="10.6" fill="#ffa24a"/><path d="M16 6v20M6 16h20M8.6 8.6l14.8 14.8M23.4 8.6 8.6 23.4" stroke="#ffe8d1" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#ffe8d1"/></svg><span><span class="jz">Big Skinny</span> Health <span class="ver">v0.51.0</span></span></span><button id="gear" class="gear" aria-label="Settings" data-a="gear"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <div class="vclip"><main id="app"></main></div>
 <nav id="nav"></nav>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -453,7 +458,24 @@ const MIGRATIONS=[
  //     Activity now leaves out workouts (they're logged as exercise), so each old level moves down one step. Days can set their own (days[d].act).
  S=>{const p=S.prof;if(!p.born&&num(p.age)>0){const d=new Date();d.setMonth(d.getMonth()-6);p.born=(d.getFullYear()-Math.round(num(p.age)))+'-'+String(d.getMonth()+1).padStart(2,'0')}delete p.age;
   const down={1.375:1.2,1.55:1.375,1.725:1.55,1.9:1.725},a=num(p.act);p.act=down[a]||(ACTV.some(x=>x[0]==a)?a:1.2)},
+ // v8: nutrients. Foods and logged items may carry nu: {p, c, fat, sg, sf, ch, fb} per serving (grams; ch in mg), each key optional.
+ //     set.nut: {sg: 0|1 added sugar on, sgp: 'gen'|'watch'|'own', sgo: own grams, ch: 0|1 cholesterol on, chp: 'gen'|'ldl'|'own', sfo, cho: own sat fat g and cholesterol mg}
+ S=>{const n=S.set.nut&&typeof S.set.nut=='object'&&!Array.isArray(S.set.nut)?S.set.nut:{};
+  S.set.nut={sg:n.sg?1:0,sgp:['gen','watch','own'].includes(n.sgp)?n.sgp:'gen',sgo:num(n.sgo)>0?num(n.sgo):25,ch:n.ch?1:0,chp:['gen','ldl','own'].includes(n.chp)?n.chp:'gen',sfo:num(n.sfo)>0?num(n.sfo):13,cho:num(n.cho)>0?num(n.cho):200};
+  const fix=o=>{if(!o||typeof o!='object')return;const c=cleanNu(o.nu);if(c)o.nu=c;else delete o.nu};
+  S.foods.forEach(fix);Object.values(S.days).forEach(day=>{if(day&&typeof day=='object')MEALS.forEach(m=>(Array.isArray(day[m.k])?day[m.k]:[]).forEach(fix))})},
 ];
+// ---- Nutrients (M5): protein, carbs and fat always; added sugar and the cholesterol set when switched on in Settings ----
+const NU=[['p','Protein','g',4],['c','Carbs','g',4],['fat','Fat','g',9],['sg','Added sugar','g'],['sf','Saturated fat','g'],['ch','Cholesterol','mg'],['fb','Fiber','g']];
+// A tidy nutrients object: only numbers of 0 or more, rounded to one decimal; null when nothing is left
+function cleanNu(o){if(!o||typeof o!='object'||Array.isArray(o))return null;const r={};NU.forEach(([k])=>{const v=o[k];if(v!==''&&v!=null&&isFinite(+v)&&+v>=0)r[k]=Math.round(+v*10)/10});return Object.keys(r).length?r:null}
+// Which nutrients show: the big three, plus sugar and the cholesterol set when their trackers are on
+const nuKeys=()=>{const n=S.set.nut||{};return ['p','c','fat'].concat(n.sg?['sg']:[],n.ch?['sf','ch','fb']:[])};
+// A day's total of one nutrient, and how many logged foods had it
+function nuTot(d,k){let v=0,has=0,all=0;MEALS.forEach(m=>items(d,m.k).forEach(x=>{all++;const a=x.nu&&x.nu[k];if(a!=null){v+=num(a)*iq(x);has++}}));return {v:Math.round(v*10)/10,has,all}}
+// Daily limits and goals from the calorie target (2000 until one is set). Sugar 4 kcal a gram, fat 9 (claude/research).
+function nuLimits(d){const n=S.set.nut||{},cal=dayTarget(d)||2000;
+ return {sg:n.sgp=='own'?num(n.sgo):Math.round(cal*(n.sgp=='watch'?.05:.10)/4),sf:n.chp=='own'?num(n.sfo):Math.round(cal*(n.chp=='ldl'?.06:.10)/9),ch:n.chp=='own'?num(n.cho):n.chp=='ldl'?200:300,fb:Math.round(cal/1000*14)}}
 function migrate(){for(let v=S.v||0;v<MIGRATIONS.length;v++)MIGRATIONS[v](S);S.v=MIGRATIONS.length;syncRecipes()}
 // A save that can't be read is copied to <key>-unreadable before the app starts fresh, so the next save can't wipe it out
 function keepUnreadable(k){try{const t=localStorage.getItem(k);if(t!=null)localStorage.setItem(k+'-unreadable',t)}catch(e){}}
@@ -520,7 +542,7 @@ function snapTarget(){const T0=tdy(),t=target(dayAct(T0)),x=S.days[T0];if(x&&t)x
 // meta: br (brand), sz (one serving, like "2 tbsp"), q (servings), per (calories per serving), fid (saved food it came from)
 function logItem(d,k,n,cal,quiet,meta){const x=dayEnsure(d),t=target(dayAct(d));if(t&&(d>=tdy()||!x.t))x.t=t.t;meta=meta||{};
  const q=num(meta.q)>0?num(meta.q):1,per=meta.per!=null?num(meta.per):num(cal)/q,it={id:uid('i'),n,cal:Math.round(num(cal)),q,per};
- if(meta.br)it.br=meta.br;if(meta.sz)it.sz=meta.sz;if(meta.fid)it.fid=meta.fid;x[k].push(it);if(!quiet){save();R()}return it}
+ if(meta.br)it.br=meta.br;if(meta.sz)it.sz=meta.sz;if(meta.fid)it.fid=meta.fid;{const f=meta.fid&&S.foods.find(f=>f.id==meta.fid),nu=cleanNu(f?f.nu:meta.nu);if(nu)it.nu=nu}x[k].push(it);if(!quiet){save();R()}return it}
 const iq=x=>num(x.q)>0?num(x.q):1;
 const iper=x=>num(x.per)>0?num(x.per):num(x.cal)/iq(x);
 function setQ(x,q){q=Math.round(Math.max(.25,Math.min(50,q))*100)/100;const per=iper(x);x.q=q;x.per=per;x.cal=Math.round(per*q);save();R()}
@@ -528,8 +550,9 @@ function setQ(x,q){q=Math.round(Math.max(.25,Math.min(50,q))*100)/100;const per=
 function syncLogged(){const by={};S.foods.forEach(f=>{if(f)by[f.id]=f});let c=0;
  Object.values(S.days).forEach(day=>MEALS.forEach(m=>(day[m.k]||[]).forEach(x=>{const f=x.fid&&by[x.fid];if(!f)return;
   const q=iq(x),per=Math.round(num(f.cal)),br=(f.br||'').trim(),sz=isRec(f)?'':sizeTxt(f),cal=Math.round(per*q);
-  if(x.n!==f.n||Math.round(num(x.per))!==per||x.cal!==cal||(x.br||'')!==br||(x.sz||'')!==sz)c++;
-  x.n=f.n;x.per=per;x.q=q;x.cal=cal;if(br)x.br=br;else delete x.br;if(sz)x.sz=sz;else delete x.sz})));return c}
+  const nu=cleanNu(f.nu);
+  if(x.n!==f.n||Math.round(num(x.per))!==per||x.cal!==cal||(x.br||'')!==br||(x.sz||'')!==sz||JSON.stringify(nu)!==JSON.stringify(x.nu||null))c++;
+  x.n=f.n;x.per=per;x.q=q;x.cal=cal;if(br)x.br=br;else delete x.br;if(sz)x.sz=sz;else delete x.sz;if(nu)x.nu=nu;else delete x.nu})));return c}
 // Link entries that aren't linked yet and match this food (same name, brand and calories per serving)
 function linkMatching(f){const ids=new Set(S.foods.map(g=>g&&g.id)),key=fkey(f.n,f.br),per=num(f.cal);
  Object.values(S.days).forEach(day=>MEALS.forEach(m=>(day[m.k]||[]).forEach(x=>{if(x.fid&&ids.has(x.fid))return;if(fkey(baseFood(x).n,x.br)==key&&Math.abs(iper(x)-per)<=1)x.fid=f.id})))}
@@ -568,7 +591,7 @@ const fkey=(n,br)=>(n||'').trim().toLowerCase()+'|'+(br||'').trim().toLowerCase(
 const inFoods=(n,br)=>!!(n||'').trim()&&S.foods.some(f=>fkey(f.n,f.br)==fkey(n,br));
 const sizeTxt=f=>[num(f.amt)>0?qf(f.amt):'',(f.u||'').trim()].filter(Boolean).join(' ');
 const foodSub=f=>[(f.br||'').trim(),f.sz||sizeTxt(f)].filter(Boolean).join(' \u00b7 ');
-const metaOf=f=>({br:(f.br||'').trim(),sz:f.sz||sizeTxt(f)});
+const metaOf=f=>({br:(f.br||'').trim(),sz:f.sz||sizeTxt(f),nu:f.nu});
 function newFoodObj(n,cal,br,sz){const f={id:uid('f'),n,cal:Math.round(num(cal))};if(br)f.br=br;const m=/^\s*([\d.]+)\s*(.*)$/.exec(sz||'');if(m&&num(m[1])>0){f.amt=num(m[1]);if(m[2].trim())f.u=m[2].trim()}else if((sz||'').trim())f.u=sz.trim();return f}
 // Weight servings: a food whose serving size is in grams or ounces can be logged by weight.
 // Returns {amt, u:'g'|'oz', g: grams in one serving}, or null when the serving isn't a weight.
@@ -586,7 +609,9 @@ const foodById=id=>!!id&&S.foods.find(f=>f.id==id&&!isRec(f));
 const liveCal=p=>{const s=foodById(p.fid);return s?Math.round(num(s.cal)):num(p.cal)};
 const liveName=p=>{const s=foodById(p.fid);return s?s.n:p.n};
 function syncRecipes(){if(!S||!Array.isArray(S.foods))return;const by={};S.foods.forEach(f=>{if(f&&!isRec(f))by[f.id]=f});
- S.foods.forEach(f=>{if(!isRec(f))return;f.parts.forEach(p=>{const s=p.fid&&by[p.fid];if(s){p.n=s.n;p.cal=Math.round(num(s.cal))}});f.cal=Math.round(sum(f.parts,p=>num(p.cal)*num(p.q)))})}
+ S.foods.forEach(f=>{if(!isRec(f))return;f.parts.forEach(p=>{const s=p.fid&&by[p.fid];if(s){p.n=s.n;p.cal=Math.round(num(s.cal))}});f.cal=Math.round(sum(f.parts,p=>num(p.cal)*num(p.q)));
+  // nutrients add up from the parts linked to saved foods (one-offs have none)
+  const t={};f.parts.forEach(p=>{const s=p.fid&&by[p.fid];if(s&&s.nu)Object.keys(s.nu).forEach(k=>t[k]=(t[k]||0)+num(s.nu[k])*num(p.q))});const nu=cleanNu(t);if(nu)f.nu=nu;else delete f.nu})}
 let TT=0,UNDO=null,UGRP='',UCNT=0;
 // grp: consecutive toasts in the same group (e.g. several quick deletes) share one Undo that reverts all of them, newest first
 function toast(msg,undo,grp){window.Feedback&&Feedback.fromToast(msg);const el=$('#toast');
@@ -630,7 +655,18 @@ function vToday(){const food=foodTot(D),bn=burned(D),tt=dayTarget(D),budget=tt?t
  return hello()+`<section class="hero"><div class="dnav"><button data-a="day" data-n="-1" aria-label="Previous day">${CHL}</button><button class="dl" data-a="today" aria-label="Go to today"><b>${dayLabel(D)}</b><span>${fmtDay(D)}</span></button><button data-a="day" data-n="1" aria-label="Next day" ${D>=tdy()?'disabled':''}>${CHR}</button></div>
  <div class="hb">${ring(food,budget)}<div class="hs">${tt?st('Target',fmt(tt))+st('Eaten',fmt(food))+st('Exercise','+'+fmt(bn))+st(left>=0?'Left':'Over',fmt(Math.abs(left))):`<p>Set your daily target to see what's left.</p><button class="hbtn" data-a="tab" data-id="goal">Set my target</button>`}</div></div>${tt?actPick():''}</section>
  ${needBk()?`<section class="card"><h3><span>Back up your log?</span></h3><p class="mu" style="margin:0 0 12px">It’s only saved in this browser, and some browsers clear site data after a while.</p><div class="row"><button class="btn" data-a="tab" data-id="more">Back up</button><button class="btn g bd" data-a="bkLater">Later</button></div></section>`:''}
- <div class="meals">${MEALS.map(mealCard).join('')}${exCard()}</div>`}
+ <div class="meals">${MEALS.map(mealCard).join('')}${exCard()}</div>${nutCard()}`}
+// Today's nutrients: protein, carbs and fat with their share of calories; sugar, saturated fat and cholesterol against
+// their limits and fiber toward its goal, when switched on. Hidden until a food with nutrients is logged that day.
+function nutCard(){const keys=nuKeys(),tot={};keys.forEach(k=>tot[k]=nuTot(D,k));if(!keys.some(k=>tot[k].has))return '';
+ const L=nuLimits(D),mcal=sum(['p','c','fat'],k=>tot[k].v*NU.find(x=>x[0]==k)[3]),has=Math.max(...keys.map(k=>tot[k].has)),all=tot.p.all;
+ const tile=k=>{const [,l,u,kc]=NU.find(x=>x[0]==k),v=tot[k].v;return `<div class="mac"><span>${l}</span><b>${qf(Math.round(v))} ${u}</b><small>${mcal?Math.round(v*kc/mcal*100)+'% of cal':''}</small></div>`};
+ const row=(k,goal)=>{const [,l,u]=NU.find(x=>x[0]==k),v=tot[k].v,g=L[k],ov=!goal&&v>g,pc=g?Math.min(100,Math.round(v/g*100)):0;
+  return `<div class="nrow"><div class="ntop"><span>${l}</span><b class="${ov?'ov':''}">${qf(Math.round(v))} ${u} <span class="mu">${ov?'over your '+g:'of '+g} ${u}${goal?' goal':''}</span></b></div><div class="nbar${ov?' ov':''}${goal?' gl':''}"><i style="width:${pc}%"></i></div></div>`};
+ return `<section class="card nut"><h2>Nutrients</h2><div class="macs">${['p','c','fat'].map(tile).join('')}</div>
+ ${keys.includes('sg')?row('sg'):''}${keys.includes('sf')?row('sf')+row('ch')+row('fb',1):''}
+ ${has<all?`<p class="mu" style="margin:10px 0 0">From ${has} of ${all} foods today. Add nutrition to a food in My foods to count it.</p>`:''}
+ ${S.set.nut.sg||S.set.nut.ch?'<p class="mu" style="margin:8px 0 0;font-size:12px">General guidance, not medical advice. With diabetes, high cholesterol or heart disease, use the targets from your doctor or dietitian.</p>':''}</section>`}
 
 // ---- Week ----
 function chart(rows){const W=340,H=184,pl=4,pr=4,pt=20,pb=24,ih=H-pt-pb,cw=(W-pl-pr)/7,bw=cw*.58,ts=[...new Set(rows.map(r=>r.t).filter(Boolean))];
@@ -699,6 +735,8 @@ function vFood(){const units=S.set.units||[],cur=(FE.u||'').trim(),opts=['',...u
  <button class="lnk" data-a="unitsToggle" style="align-self:flex-start;padding-left:0">${UE?'Done editing units':'Edit unit list'}</button>
  ${UE?`<div class="ued"><div class="uchips">${units.length?units.map((u,i)=>`<span class="uchip">${esc(u)}<button data-a="unitDel" data-i="${i}" aria-label="Remove ${esc(u)}">${ICX}</button></span>`).join(''):'<span class="mu">No units yet.</span>'}</div><div class="row"><input id="unew" type="text" placeholder="Add a unit, like jar" autocomplete="off"><button class="btn g bd" data-a="unitAdd">Add</button></div></div>`:''}
  </div></section>
+ <section class="card form"><div class="sec">Nutrition per serving <i>(optional)</i></div><div class="nug">${nuKeys().map(k=>{const [,l,u]=NU.find(x=>x[0]==k);return `<label class="nuf"><span class="mu">${l}</span><span class="nui"><input type="number" inputmode="decimal" min="0" step="any" value="${esc(FE.nu[k]??'')}" data-nu="${k}" aria-label="${l} per serving, ${u}"><span class="mu">${u}</span></span></label>`}).join('')}</div>
+ <p class="mu" style="margin:0">From the label. Leave a box empty if you don’t know it.${S.set.nut.sg||S.set.nut.ch?'':' Added sugar and cholesterol can be switched on in Settings.'}</p></section>
  ${FE.id?'<p class="mu" style="margin:0 2px">Changes here also update every day you\u2019ve logged this food. Servings logged stay the same.</p>':''}
  ${FERR?`<div class="sflash err" aria-live="polite">${esc(FERR)}</div>`:''}
  <button class="btn wide" data-a="feSave">${FE.id?'Save changes':'Save food'}</button>
@@ -814,8 +852,17 @@ function aboutCard(){const p=S.prof,inp=(id,k,ph)=>`<input id="${id}" type="numb
  <div class="fr col"><label>Usual activity</label>${actOpts(p.act,'prof')}</div>
  <p class="mu" style="margin:0">Your usual activity is where each new day starts on Today. Leave out workouts; log those as exercise. Estimates use the Mifflin-St Jeor formula, so check with your doctor before a big change.</p>
  <button class="btn g bd" data-a="obStart">Answer the setup questions again</button></div></section>`}
+// Settings > Nutrients: switch the added sugar and cholesterol trackers on, and pick how their limits are set
+function nutSettings(){const n=S.set.nut,L=nuLimits(tdy()),seg=(k,cur,opts)=>`<div class="seg nseg">${opts.map(([v,l])=>`<button class="${cur==v?'on':''}" data-a="nutPick" data-k="${k}" data-v="${v}">${l}</button>`).join('')}</div>`,
+ own=(k,v,u,l)=>`<label class="nown"><span class="mu">${l}</span><input type="number" inputmode="decimal" min="1" step="any" value="${esc(v)}" data-a="nutOwn" data-k="${k}"><span class="mu">${u}</span></label>`;
+ return `<section class="card"><h2>Nutrients</h2><p class="mu" style="margin:0 0 10px">Protein, carbs and fat show on Today once a food has them. These two add more boxes to each food.</p>
+ <label class="trk"><span class="nm">Added sugar</span><input type="checkbox" ${n.sg?'checked':''} data-a="nutOn" data-k="sg" aria-label="Track added sugar"></label>
+ ${n.sg?seg('sgp',n.sgp,[['gen','General'],['watch','Watching'],['own','My own']])+(n.sgp=='own'?own('sgo',n.sgo,'g a day','Limit'):`<p class="mu" style="margin:6px 0 0">Under ${L.sg} g a day: ${n.sgp=='watch'?'5':'10'}% of your calories (WHO).</p>`)+'<p class="mu" style="margin:6px 0 0;font-size:12px">Counts added sugar only, so whole fruit and plain milk count 0. There is no official limit for prediabetes or diabetes: use your own number from your doctor or dietitian (25 g is a common start).</p>':''}
+ <label class="trk" style="margin-top:12px"><span class="nm">Cholesterol</span><input type="checkbox" ${n.ch?'checked':''} data-a="nutOn" data-k="ch" aria-label="Track cholesterol"></label>
+ ${n.ch?seg('chp',n.chp,[['gen','General'],['ldl','Lowering LDL'],['own','Doctor’s']])+(n.chp=='own'?own('sfo',n.sfo,'g a day','Saturated fat')+own('cho',n.cho,'mg a day','Cholesterol'):`<p class="mu" style="margin:6px 0 0">Saturated fat under ${L.sf} g (${n.chp=='ldl'?'6':'10'}% of calories), cholesterol under ${L.ch} mg, fiber ${L.fb} g or more.</p>`)+'<p class="mu" style="margin:6px 0 0;font-size:12px">Saturated fat moves blood cholesterol more than cholesterol in food does, so it comes first. Diet alone may not lower cholesterol enough; don’t change medicines based on this app.</p>':''}</section>`}
 function vMore(){return `<section class="card"><h2>Settings</h2><div class="sec">Appearance</div><div class="seg th">${[['system','Auto'],['daynight','Day/Night'],['light','Light'],['dark','Dark']].map(([v,l])=>`<button class="${S.set.theme==v?'on':''}" data-a="theme" data-v="${v}">${l}</button>`).join('')}</div>${window.Feedback?Feedback.view('th'):''}</section>
  ${aboutCard()}
+ ${nutSettings()}
  ${window.CloudSync?CloudSync.view():''}
  <section class="card"><h2>Storage and problems</h2>${window.Guard?Guard.view():''}</section>
  <section class="card"><h2>Backup &amp; restore</h2><p class="mu" style="margin:0">Everything is saved in this browser only. Download a backup now and then to keep it safe, or to move it to another device.</p>
@@ -948,16 +995,17 @@ const ACT={
  mvTo:d=>{if(!MV)return;const [m,i]=MV.split('|');MV=null;const at=moveFood(m,+i,d.to);const g=document.querySelector(`.grip[data-m="${d.to}"][data-i="${at}"]`);g&&g.focus()},
  delItem:d=>{const a=items(D,d.m),i=+d.i,[x]=a.splice(i,1),day=D;if(!x)return;save();R();toast(`Deleted “${x.n}”`,()=>{items(day,d.m).splice(i,0,x);save();R()},'del')},
  copyY:d=>{const y=items(addDays(D,-1),d.m),day=D,ids=y.map(x=>logItem(day,d.m,x.n,x.cal,1,x).id);save();R();toast(`Copied ${y.length} item${y.length==1?'':'s'}`,()=>{const a=items(day,d.m);ids.forEach(id=>{const i=a.findIndex(x=>x.id==id);if(i>=0)a.splice(i,1)});save();R()})},
- newFood:()=>{FE={id:null,n:'',br:'',cal:'',amt:'',u:''};FERR='';UE=0;R();scrollTo(0,0);setTimeout(()=>$('#fen')?.focus(),80)},
- editFood:d=>{const f=S.foods[+d.i];if(!f||isRec(f))return;FE={id:f.id,n:f.n||'',br:f.br||'',cal:f.cal,amt:num(f.amt)>0?f.amt:'',u:f.u||''};FERR='';UE=0;R();scrollTo(0,0)},
+ newFood:()=>{FE={id:null,n:'',br:'',cal:'',amt:'',u:'',nu:{}};FERR='';UE=0;R();scrollTo(0,0);setTimeout(()=>$('#fen')?.focus(),80)},
+ editFood:d=>{const f=S.foods[+d.i];if(!f||isRec(f))return;FE={id:f.id,n:f.n||'',br:f.br||'',cal:f.cal,amt:num(f.amt)>0?f.amt:'',u:f.u||'',nu:{...(f.nu||{})}};FERR='';UE=0;R();scrollTo(0,0)},
  feCancel:()=>{FE=null;FERR='';UE=0;R();scrollTo(0,0)},
  feSave:()=>{const n=(FE.n||'').trim(),br=(FE.br||'').trim(),cs=String(FE.cal).trim(),c=parseFloat(cs),as=String(FE.amt).trim(),a=parseFloat(as);
   if(!n){FERR='Give the food a name.';R();$('#fen')?.focus();return}
   if(cs===''||!(c>=0)){FERR='Enter the calories for one serving.';R();$('#fec')?.focus();return}
   if(as!==''&&!(a>0)){FERR='Serving amount should be a number above 0, or leave it blank.';R();$('#fea')?.focus();return}
+  const bad=Object.entries(FE.nu).find(([k,v])=>String(v).trim()!==''&&!(parseFloat(v)>=0));if(bad){FERR=NU.find(x=>x[0]==bad[0])[1]+' should be a number of 0 or more, or leave it blank.';R();$('[data-nu='+bad[0]+']')?.focus();return}
   if(S.foods.some(f=>f.id!=FE.id&&fkey(f.n,f.br)==fkey(n,br))){FERR=`${n}${br?' ('+br+')':''} is already in My foods.`;R();return}
   let f=FE.id&&S.foods.find(x=>x.id==FE.id);if(!f){f={id:uid('f')};S.foods.unshift(f)}
-  const isNew=!FE.id;f.n=n;f.cal=Math.round(c);if(br)f.br=br;else delete f.br;if(as!=='')f.amt=a;else delete f.amt;const u=(FE.u||'').trim();if(u)f.u=u;else delete f.u;
+  const isNew=!FE.id;f.n=n;f.cal=Math.round(c);if(br)f.br=br;else delete f.br;if(as!=='')f.amt=a;else delete f.amt;const u=(FE.u||'').trim();if(u)f.u=u;else delete f.u;{const nu=cleanNu({...(f.nu||{}),...FE.nu});if(nu)f.nu=nu;else delete f.nu}
   if(isNew)linkMatching(f);syncRecipes();const ch=syncLogged();
   FE=null;FERR='';UE=0;save();R();scrollTo(0,0);toast(`Saved ${n}${ch?` \u00b7 updated ${ch} logged entr${ch==1?'y':'ies'}`:''}`)},
  // My foods: search, sort and clean-up
@@ -976,6 +1024,9 @@ const ACT={
  unitAdd:()=>{const el=$('#unew'),u=el?el.value.trim():'';if(!u)return;const L=S.set.units||(S.set.units=[]);if(!L.some(x=>x.toLowerCase()==u.toLowerCase()))L.push(u);if(FE)FE.u=u;el.value='';save();R()},
  unitDel:d=>{const L=S.set.units||[],[u]=L.splice(+d.i,1);save();R();if(u)toast(`Removed ${u} from the list`)},
  delFood:d=>{const i=+d.i,[x]=S.foods.splice(i,1);if(!x)return;const used=isRec(x)?0:S.foods.filter(r=>isRec(r)&&r.parts.some(p=>p.fid==x.id)).length;save();R();toast(`Deleted “${x.n}”${used?` \u00b7 kept in ${used} recipe${used==1?'':'s'}`:''}`,()=>{S.foods.splice(i,0,x);save();R()},'del')},
+ nutOn:(d,el)=>{S.set.nut[d.k]=el.checked?1:0;save();R()},
+ nutPick:d=>{S.set.nut[d.k]=d.v;save();R()},
+ nutOwn:(d,el)=>{const v=parseFloat(el.value);if(v>0)S.set.nut[d.k]=Math.round(v*10)/10;else toast('Enter a number above 0');save();R()},
  prof:d=>{S.prof[d.k]=d.k=='sex'?d.v:num(d.v);snapTarget();save();R()},
  // Set the activity level for the day shown on Today; a past day's saved target is worked out again with it
  born:(d,el)=>{const b=readBorn('pbm','pby');if(b==='')return;if(b===null){toast(RANGE.age[2]);R();return}S.prof.born=b;delete S.prof.age;snapTarget();save();R()},
@@ -1041,7 +1092,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
 document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
  if(t.type=='checkbox'&&t.checked&&t.isConnected){t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop');setTimeout(()=>t.classList.remove('pop'),320)}
  if(t.id=='fq'){t.value=qf(Q);return}if(d.p&&d.t)up(d.p,t.type=='checkbox'?t.checked:t.value,d.t,t);else if(d.a&&ACT[d.a])ACT[d.a](d,t)});
-document.addEventListener('input',e=>{const t=e.target;if(t.id=='fn'){FN=t.value;SFL='';patch($('#sl'),sheetList())}else if(t.id=='fc')FC=t.value;else if(t.id=='fq'){const v=parseFloat(t.value);if(v>0&&v<=50){Q=v;patch($('#sl'),sheetList())}}else if(t.id=='wgw'){if(WG){WG.w=t.value;SFL='';patch($('#wgp'),wgPrev())}}else if(t.id=='xn')XN=t.value;else if(t.id=='wl'||t.id=='wa')WL=t.value;else if(t.id=='wd')WD=t.value;else if(t.id=='xh'){XH=t.value;patch($('#xp'),xPrev())}else if(t.matches('textarea.nm')){if(/\n/.test(t.value))t.value=t.value.replace(/\n+/g,' ');fit(t)}else if(t.id=='ren'){if(RE)RE.n=t.value}else if(FE&&t.id=='fen')FE.n=t.value;else if(FE&&t.id=='feb')FE.br=t.value;else if(FE&&t.id=='fec')FE.cal=t.value;else if(FE&&t.id=='fea')FE.amt=t.value;else if(FE&&t.id=='feu')FE.u=t.value;else if(t.id=='req'){RQ=t.value;patch($('#rel'),reList())}else if(t.id=='fsq'){FQ=t.value;FSHOW=PAGE;paintFL()}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id=='fn'){FN=t.value;SFL='';patch($('#sl'),sheetList())}else if(t.id=='fc')FC=t.value;else if(t.id=='fq'){const v=parseFloat(t.value);if(v>0&&v<=50){Q=v;patch($('#sl'),sheetList())}}else if(t.id=='wgw'){if(WG){WG.w=t.value;SFL='';patch($('#wgp'),wgPrev())}}else if(t.id=='xn')XN=t.value;else if(t.id=='wl'||t.id=='wa')WL=t.value;else if(t.id=='wd')WD=t.value;else if(t.id=='xh'){XH=t.value;patch($('#xp'),xPrev())}else if(t.matches('textarea.nm')){if(/\n/.test(t.value))t.value=t.value.replace(/\n+/g,' ');fit(t)}else if(t.id=='ren'){if(RE)RE.n=t.value}else if(FE&&t.id=='fen')FE.n=t.value;else if(FE&&t.id=='feb')FE.br=t.value;else if(FE&&t.id=='fec')FE.cal=t.value;else if(FE&&t.id=='fea')FE.amt=t.value;else if(FE&&t.id=='feu')FE.u=t.value;else if(FE&&t.dataset.nu){FE.nu[t.dataset.nu]=t.value}else if(t.id=='req'){RQ=t.value;patch($('#rel'),reList())}else if(t.id=='fsq'){FQ=t.value;FSHOW=PAGE;paintFL()}});
 document.addEventListener('keydown',e=>{const id=e.target.id;if(e.key=='Enter'&&e.target.classList&&e.target.classList.contains('qin')){e.preventDefault();e.target.blur()}else if(e.key=='Enter'&&id=='wgw'){e.preventDefault();ACT.wgAdd()}else if(e.key=='Enter'&&id=='unew'){e.preventDefault();ACT.unitAdd()}else if(e.key=='Enter'&&/^fe[nbca]$/.test(id)){e.preventDefault();e.target.blur()}else if(e.key=='Enter'&&id=='ren'){e.preventDefault();e.target.blur()}else if(e.key=='Enter'&&id=='req'){e.preventDefault();const f=reMatches()[0];if(f)ACT.reAdd({id:f.id})}else if(e.key=='Enter'&&(id=='ron'||id=='roc')){e.preventDefault();ACT.reOne()}else if(e.key=='Enter'&&e.target.matches('textarea.nm')){e.preventDefault();e.target.blur()}else if(e.key=='Enter'&&(e.target.id=='xn'||e.target.id=='xh')){e.preventDefault();ACT.addX()}else if(e.key=='Enter'&&id=='wl'){e.preventDefault();ACT.wLog()}else if(e.key=='Enter'&&id=='wa'){e.preventDefault();ACT.wAdd()}else if(e.key=='Enter'&&e.target.dataset&&e.target.dataset.a=='wEdit'){e.preventDefault();e.target.blur()}else if(e.key=='Enter'&&(e.target.id=='fn'||e.target.id=='fc')){e.preventDefault();ACT.addF()}else if(e.key=='Enter'&&e.target.closest('.obin')){e.preventDefault();obNext()}});
 document.addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.o;if(k!=null)O[k]=e.target.open},true);
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.51.0 (2026-12-21)
+- Protein, carbs and fat: give a food its numbers from the label (My foods, under Nutrition per serving), and every serving you log counts them. Recipes add up their ingredients.
+- A Nutrients card on Today shows the day's protein, carbs and fat, with each one's share of your calories. If some foods have no numbers yet, it says how many were counted.
+- Optional trackers under **Settings > Nutrients**. **Added sugar** has a daily limit (General 10% of calories, Watching 5%, or your own number). **Cholesterol** shows saturated fat, cholesterol and fiber (General, Lowering LDL, or your doctor's numbers). Each one adds its boxes to foods and a row on Today that turns red when you go over.
+
 ## 0.50.0 (2026-12-21)
 - Move a food to another meal without dragging: tap the dots next to it and pick the meal. With a keyboard, the up and down arrow keys on the dots move it, into the next meal at the ends. Undo puts it back.
 - The X, save and servings buttons on food rows take a 48 px tap, easier to hit with a thumb, and look the same as before.

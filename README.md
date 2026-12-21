@@ -8,6 +8,7 @@ A simple calorie tracker that runs in your browser. It's part of the Big apps, a
 - An activity picker on Today (Sitting, Some, On feet, Physical) for how much you moved that day outside workouts. Each day's target follows it, and new days start at your usual level. Workouts are logged as exercise, so they aren't counted twice.
 - Your goal weight and pace on the Goal tab. The details that rarely change (sex, birth month and year, height, usual activity) are under **Settings > About you**, and your age keeps itself up to date from your birth month.
 - Logging food for breakfast, lunch, dinner and snacks, with servings, brands and serving sizes
+- Protein, carbs and fat per food (from the label) and per day, on a Nutrients card on Today with each one's share of your calories. Optional added sugar and cholesterol trackers (saturated fat, cholesterol and fiber) under **Settings > Nutrients**, with limits from your calorie target or your own numbers. General guidance, not medical advice.
 - Logging food by weight: give a saved food a serving size in grams or ounces (like 100 g), then pick it on the Add tab and enter what it weighs. You can type grams or ounces either way, and the weight stays editable on Today.
 - Logging exercise, with calories burned estimated from duration and intensity
 - Weight tracking on the Goal tab: log weigh-ins (or add one from the Add tab), see a trend chart against your goal, and edit your history. Your latest weigh-in becomes your current weight, so your daily target stays up to date.
@@ -52,6 +53,8 @@ Each website address keeps its own separate storage, so your log doesn't follow 
 
 - **Backup:** go to **Settings → Share backup** (or **Download backup**) in the old place, then **Import backup file** in the new one.
 - **Sync:** sign in under **Settings → Sync across devices** on each device. Your log is then also kept in the Big apps' Firebase database under your account. Sync is off until you sign in.
+
+Nutrients (protein, carbs, fat and the optional sugar and cholesterol numbers) are saved with each food and copied onto what you log. Saves from before version 0.51.0 have none, so the Nutrients card stays hidden until you add some.
 
 ## Credits
 
