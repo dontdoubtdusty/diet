@@ -1,5 +1,5 @@
 // Catch Up small lines in Big Skinny 0.55.0+: S3 log CSV, S4 welcome back, S23 name boxes sized by CSS, S2 snapshot.
-// With --bench it also times 60 full redraws of Today with 31 foods logged (CPU 4x slower), average and worst.
+// With --bench it instead times 210 redraws of Today with 31 foods logged (CPU 4x slower): full ones and taps, average and worst.
 // Run: node diet/claude/check-small.js <diet folder> <empty output folder for screenshots> [--bench]
 "use strict";
 const cp = require("child_process"), fs = require("fs"), path = require("path"), http = require("http");
@@ -42,8 +42,11 @@ const SETUP = `(()=>{const t=tdy();S.prof=Object.assign(BLANK(),{sex:'f',born:'1
   if (BENCH) {
     // 60 full redraws of Today (each draws every card from scratch), CPU 4x slower
     await send("Emulation.setCPUThrottlingRate", { rate: 4 }); await sleep(300);
-    const t = await ev(`(()=>{const L=[];for(let i=0;i<220;i++){RK='';const a=performance.now();R();document.body.offsetHeight;L.push(performance.now()-a)}const x=L.slice(10).sort((a,b)=>a-b);return {avg:x.reduce((s,v)=>s+v,0)/x.length,med:x[x.length>>1],p90:x[Math.floor(x.length*.9)],worst:x[x.length-1]}})()`);
-    console.log(`Redraw of Today, 31 foods, CPU 4x: average ${t.avg.toFixed(1)} ms, median ${t.med.toFixed(1)} ms, 90th ${t.p90.toFixed(1)} ms, worst ${t.worst.toFixed(1)} ms (field-sizing ${await ev("typeof FSZ=='undefined'?'not in this version':FSZ")})`);
+    // full: every card drawn from scratch (opening the tab); tap: one food's servings change, then the usual redraw (the diff)
+    for (const [name, step] of [["full (open the tab)", "RK='';"], ["tap (servings change)", "it.q=1+(i%3);it.cal=Math.round(it.per*it.q);"]]) {
+      const t = await ev(`(()=>{const it=S.days[tdy()].b[0],L=[];for(let i=0;i<220;i++){${step}const a=performance.now();R();document.body.offsetHeight;L.push(performance.now()-a)}const x=L.slice(10).sort((a,b)=>a-b);return {avg:x.reduce((s,v)=>s+v,0)/x.length,med:x[x.length>>1],p90:x[Math.floor(x.length*.9)],worst:x[x.length-1]}})()`);
+      console.log(`Redraw of Today, 31 foods, CPU 4x, ${name}: average ${t.avg.toFixed(1)} ms, median ${t.med.toFixed(1)} ms, 90th ${t.p90.toFixed(1)} ms, worst ${t.worst.toFixed(1)} ms`);
+    }
     await send("Emulation.setCPUThrottlingRate", { rate: 1 });
     ws.close(); ed.kill(); srv.close(); process.exit(0);
   }
@@ -93,6 +96,14 @@ const SETUP = `(()=>{const t=tdy();S.prof=Object.assign(BLANK(),{sex:'f',born:'1
   ok(!(await ev(`!!${card("Welcome back")}`)), "3 days away: no card");
 
   // Nothing wider than the screen at 320 px
+  // 0.55.2 redraw shortcut: parts that are already the same are skipped, but a field's typed text and a changed number still follow the data
+  await ev(`(document.activeElement&&document.activeElement.blur(),T='today',R())`);
+  const keep = await ev(`(()=>{const x=[...document.querySelectorAll('#app textarea.nm')].find(x=>x.value.startsWith('Coffee 2'));x.value='typed but not saved';R();
+    const card=()=>[...document.querySelectorAll('#app .card')].find(c=>c.textContent.startsWith('Breakfast')).textContent,was=card(),it=S.days[tdy()].b[0];it.q=7;it.cal=Math.round(it.per*7);R();
+    return [x.isConnected?x.value:'(replaced)',card()!==was&&/servings/.test(card())]})()`);
+  ok(keep[0] === "Coffee 2", "a name box with unsaved text goes back to the saved name on redraw: " + keep[0]);
+  ok(keep[1], "a changed serving count changes the meal total after a redraw");
+
   await size(320);
   for (const t of ["today", "week", "foods", "goal", "more"]) { await ev(`T='${t}';R()`); await sleep(100);
     const w = await ev(`document.documentElement.scrollWidth`); ok(w <= 320, `${t}: no sideways scroll at 320 px (${w})`); }

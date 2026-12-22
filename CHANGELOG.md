@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.55.2 (2026-12-22)
+- Tapping on a busy day is faster: with 31 foods logged, a tap that changes a serving redraws in about 27 ms instead of 43 on a slower phone (the app now skips the parts of the screen that did not change).
+
 ## 0.55.1 (2026-12-22)
 - If the app is open twice (the installed app and a browser tab, or inside Big Juicy Suite), a change made in one no longer gets wiped out when the other saves: each picks up the other's changes.
 

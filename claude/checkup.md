@@ -28,11 +28,12 @@ Procedure: root `claude/checkup.md`. Bench: `node suite/claude/bench.js diet` (h
 Speed measured on the PC in headless Edge with the app's seed data, not a phone and not real data. No phone was attached. Feature checks take `<app folder> <empty output folder>`; run without them they stop at once with a "path" error, which is not a failure of the app.
 
 ## Open list
-1. Redraw with a real day: 68 ms average, 125 ms worst on a simulated budget phone, on every tap. `fitNames` forces a layout per name box; reading all heights first, then writing, should save about a third (5 of 15.7 ms at PC speed). Measure with `check-small.js --bench` before and after.
-2. The shared bench measures an empty day, so it cannot see item 2; `check-small.js --bench` now covers it.
+1. Opening Today on a busy day (31 foods, CPU 4x): about 75 ms, worst 110 to 190 ms. That is one layout of the long page, once per tab switch (not field-sizing: 73 vs 71 ms without it); taps don't pay it. Only worth more work if it feels slow on the phone (`content-visibility` on meal cards would be the try).
+2. The shared bench measures an empty day; `check-small.js --bench` measures a busy day, both a full redraw and a tap.
 3. app-check only sees the first-run quiz; a fixture of a set-up app for `--with` would let it check every tab.
 4. Growth: index.html +23% lines since 0.48.0 (lookup, nutrients, suggested target, Catch Up); redraw on seed data unchanged.
 (Fixed 2026-12-22 in 0.55.1: two copies open at once no longer overwrite each other (storage listener; check: suite/claude/check-two-windows.js); (its restore was already safe: parseBk rebuilds every backup).)
+(Fixed 2026-12-22 in 0.55.2: a tap on a busy day redraws in 27 ms instead of 42 to 45 (worst 43 to 56 instead of 63 to 71; CPU 4x, `check-small.js --bench`). The old item 1 was misread: 0.55.0 had already made `fitNames` a no-op (field-sizing), the 68 ms was a full redraw, and a tap's cost was the DOM diff walking every node. The diff now skips any part that is already the same and has no field or open section inside (`isEqualNode`).)
 
 ## Log
 | Date | Version | Parts | Fixed | Worst finding |
