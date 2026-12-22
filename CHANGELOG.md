@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.55.0 (2026-12-21)
+- Opens faster on a weak signal: if the internet hasn't answered within 1.5 seconds, the app opens from the copy saved on your phone (it used to wait as long as the signal took). A newer version still shows up the next time it loads.
+- Opens to your last screen at once: the app shows how its start screen looked last time while it loads, then the real one replaces it. On a weak signal Big Minty's screen filled in at 1.6 seconds instead of 3.1.
+- **Welcome back** after a week or more away: days you didn't log are left out of your averages, so nothing shows as a red gap. "Start from today" starts the streak fresh.
+- **Download log (CSV)** in Backup: foods with their nutrients, exercise and weigh-ins, as a spreadsheet file.
+- Food names wrap to fit their box by themselves (the browser does it now), so long lists redraw about a third faster on a slower phone.
+
+## 0.54.0 (2026-12-21)
+- Long-press the Big Skinny icon on your phone for a **Log food** shortcut: it opens straight to Add.
+- **Copy a whole day:** on a past day with food logged, a button at the bottom copies all of that day's food (every meal) onto today, each item into the same meal. Exercise is not copied. Undo is on the message that follows.
+
 ## 0.53.0 (2026-12-21)
 - A **Suggested target** card on the Goal tab. After about 2 weeks of logging food and weighing in, it looks at the last 3 weeks: what you ate on the days you logged, and which way your weight went. From that it works out what your body really burns and suggests a daily target for your pace.
 - It only suggests. Tap **Use** to take it (you can undo, or go back to the estimate any time), or **Not now** and it asks again in a week. Until it has enough to go on, it shows how many days you've logged so far.

@@ -89,7 +89,7 @@ input[type=checkbox]::after{content:"";width:6px;height:11px;margin-top:-3px;bor
 input[type=checkbox]:checked{background:var(--dn);border-color:transparent}input[type=checkbox]:checked::after{transform:rotate(45deg) scale(1)}
 input[type=checkbox].pop{animation:pop .3s var(--bounce)}@keyframes pop{40%{transform:scale(1.22)}}
 /* Food and exercise names wrap onto more lines instead of getting cut off */
-textarea.nm{flex:1 1 auto;height:auto;min-height:0;margin:0;resize:none;overflow:hidden;font:inherit;line-height:1.3;padding:6px 4px;overflow-wrap:break-word;width:100%}
+textarea.nm{field-sizing:content;flex:1 1 auto;height:auto;min-height:0;margin:0;resize:none;overflow:hidden;font:inherit;line-height:1.3;padding:6px 4px;overflow-wrap:break-word;width:100%}
 .ed input.a{width:54px}.ed textarea.nm{background:transparent}.ed textarea.nm:focus{background:var(--card)}
 .row{display:flex;gap:8px;align-items:center}
 .row>*{min-width:0}
@@ -394,14 +394,16 @@ button:where(:not(.lnk)){min-width:48px}
 .step .qin{min-height:48px;margin:-10px 0}
 </style>
 
-</head><body><header class="top"><span class="tt"><svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#f27a12"/><circle cx="16" cy="16" r="12.2" fill="#ffe8d1"/><circle cx="16" cy="16" r="10.6" fill="#ffa24a"/><path d="M16 6v20M6 16h20M8.6 8.6l14.8 14.8M23.4 8.6 8.6 23.4" stroke="#ffe8d1" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#ffe8d1"/></svg><span><span class="jz">Big Skinny</span> Health <span class="ver">v0.53.0</span></span></span><button id="gear" class="gear" aria-label="Settings" data-a="gear"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+</head><body><header class="top"><span class="tt"><svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#f27a12"/><circle cx="16" cy="16" r="12.2" fill="#ffe8d1"/><circle cx="16" cy="16" r="10.6" fill="#ffa24a"/><path d="M16 6v20M6 16h20M8.6 8.6l14.8 14.8M23.4 8.6 8.6 23.4" stroke="#ffe8d1" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#ffe8d1"/></svg><span><span class="jz">Big Skinny</span> Health <span class="ver">v0.55.0</span></span></span><button id="gear" class="gear" aria-label="Settings" data-a="gear"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <div class="vclip"><main id="app"></main></div>
 <nav id="nav"></nav>
 <div id="toast" role="status" aria-live="polite"></div>
 
+<script>/* Shows the start screen as it looked last time at once, before the app's code has loaded (saved by Guard.snap); the app's first draw replaces it */(function(){try{var q=JSON.parse(localStorage.getItem('calorie-v1-snap')),d=document.documentElement,v=document.querySelector('.ver');if(q&&v&&q.v==v.textContent){if(q.t)d.dataset.theme=q.t;if(q.s)d.setAttribute('style',q.s);document.body.className=q.b||'';for(var i in q.h){var n=document.getElementById(i);if(n)n.innerHTML=q.h[i]}}}catch(e){}})()</script>
 <script src="feedback.js"></script>
 <script src="sync.js"></script>
 <script src="guard.js"></script>
+<script src="csv.js"></script>
 <script>
 // =====================================================================
 // 1. CONSTANTS
@@ -595,7 +597,9 @@ const CHL='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fi
 const CHR='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
 // Name box that grows to show the whole name
 const nameBox=(v,p,label)=>`<textarea class="nm" rows="1" data-p="${p}" data-t="s" aria-label="${label}">${esc(v)}</textarea>`;
-const fit=el=>{el.style.height='auto';el.style.height=el.scrollHeight+'px'};
+// Browsers that size a box to its text themselves (field-sizing: content, Chrome 123+) need no measuring (Catch Up S23)
+const FSZ=!!(window.CSS&&CSS.supports&&CSS.supports('field-sizing','content'));
+const fit=el=>{if(FSZ)return;el.style.height='auto';el.style.height=el.scrollHeight+'px'};
 const fitNames=()=>document.querySelectorAll('textarea.nm').forEach(fit);
 const ICB=f=>`<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="${f?'currentColor':'none'}" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>`;
 // One serving of a logged item
@@ -667,11 +671,18 @@ function actPick(){const a=dayAct(D),cur=ACTV.find(x=>x[0]==a)||ACTV[0];
  return `<div class="hact" role="group" aria-label="Activity on this day, not counting workouts"><span>Activity</span><div>${ACTV.map(([v,sh,l])=>`<button class="${a==v?'on':''}" data-a="dayAct" data-v="${v}" aria-label="${l}"${a==v?' aria-pressed="true"':''}>${sh}</button>`).join('')}</div></div><p class="hactd">${cur[2]}: ${cur[3].charAt(0).toLowerCase()+cur[3].slice(1)}.</p>`}
 function hello(){const h=new Date().getHours(),g=h<5?'Up late':h<12?'Good morning':h<17?'Good afternoon':'Good evening',T0=tdy(),tt=dayTarget(T0),left=tt?tt+burned(T0)-foodTot(T0):0;
  return `<div class="hello"><b>${g}</b><span>${tt?(left>=0?fmt(left)+' cal left today':fmt(-left)+' cal over today'):'No target yet'}</span></div>`}
+// Welcome back (Catch Up S4): after 7 or more days away, one calm card. Days with nothing logged are left out of every
+// average, so there is nothing to catch up on.
+let AWAY=0;
+const awayCard=()=>AWAY?`<section class="card"><h3><span>Welcome back</span></h3><p style="margin:0 0 10px">It's been ${AWAY} days. Days you didn't log are left out of your averages, so there's nothing to catch up on.</p><button class="btn" data-a="awayOff">Start from today</button></section>`:'';
 function vToday(){const food=foodTot(D),bn=burned(D),tt=dayTarget(D),budget=tt?tt+bn:0,left=budget-food,st=(l,v)=>`<div class="st"><span>${l}</span><b>${v}</b></div>`;
- return hello()+`<section class="hero"><div class="dnav"><button data-a="day" data-n="-1" aria-label="Previous day">${CHL}</button><button class="dl" data-a="today" aria-label="Go to today"><b>${dayLabel(D)}</b><span>${fmtDay(D)}</span></button><button data-a="day" data-n="1" aria-label="Next day" ${D>=tdy()?'disabled':''}>${CHR}</button></div>
+ return hello()+awayCard()+`<section class="hero"><div class="dnav"><button data-a="day" data-n="-1" aria-label="Previous day">${CHL}</button><button class="dl" data-a="today" aria-label="Go to today"><b>${dayLabel(D)}</b><span>${fmtDay(D)}</span></button><button data-a="day" data-n="1" aria-label="Next day" ${D>=tdy()?'disabled':''}>${CHR}</button></div>
  <div class="hb">${ring(food,budget)}<div class="hs">${tt?st('Target',fmt(tt))+st('Eaten',fmt(food))+st('Exercise','+'+fmt(bn))+st(left>=0?'Left':'Over',fmt(Math.abs(left))):`<p>Set your daily target to see what's left.</p><button class="hbtn" data-a="tab" data-id="goal">Set my target</button>`}</div></div>${tt?actPick():''}</section>
  ${needBk()?`<section class="card"><h3><span>Back up your log?</span></h3><p class="mu" style="margin:0 0 12px">It’s only saved in this browser, and some browsers clear site data after a while.</p><div class="row"><button class="btn" data-a="tab" data-id="more">Back up</button><button class="btn g bd" data-a="bkLater">Later</button></div></section>`:''}
- <div class="meals">${MEALS.map(mealCard).join('')}${exCard()}</div>${nutCard()}`}
+ <div class="meals">${MEALS.map(mealCard).join('')}${exCard()}</div>${nutCard()}${copyDayCard()}`}
+// On a past day with food logged: copy all of that day's food (every meal) onto today in one tap. Exercise is not copied.
+function copyDayCard(){if(D>=tdy())return '';const n=sum(MEALS,m=>items(D,m.k).length);if(!n)return '';
+ return `<section class="card"><button class="btn g bd" data-a="copyDay" style="width:100%">Copy this day's food to today · ${n} item${n==1?'':'s'}, ${fmt(foodTot(D))} cal</button></section>`}
 // Today's nutrients: protein, carbs and fat with their share of calories; sugar, saturated fat and cholesterol against
 // their limits and fiber toward its goal, when switched on. Hidden until a food with nutrients is logged that day.
 function nutCard(){const keys=nuKeys(),tot={};keys.forEach(k=>tot[k]=nuTot(D,k));if(!keys.some(k=>tot[k].has))return '';
@@ -993,6 +1004,7 @@ function vMore(){return `<section class="card"><h2>Settings</h2><div class="sec"
  <p class="mu" style="margin:8px 0 0;font-weight:700">${S.set.lastBk?'Last backup: '+longDate(iso(new Date(S.set.lastBk))):'No backup yet.'}</p>
  ${SVFAIL?'<p class="note" style="color:var(--neg)">Changes aren’t being saved on this device right now. Download a backup so you don’t lose them.</p>':''}
  <div class="btns"><button class="btn" data-a="share">Share backup</button><button class="btn" data-a="export">Download backup</button></div>
+ <div class="btns"><button class="btn g bd" data-a="csv">Download log (CSV)</button></div><p class="mu" style="margin:4px 0 0">Every food, exercise and weigh-in, for a spreadsheet. To move your data, use a backup.</p>
  <div class="btns"><button class="btn" data-a="pickFile">Import backup file</button></div><input type="file" id="bkf" accept=".json,application/json,text/plain" hidden data-a="importFile">
  <details ${O.bk?'open':''} data-o="bk"><summary class="mu">Advanced</summary><button class="danger" data-a="askReset">Erase all data</button></details></section>`}
 
@@ -1071,6 +1083,14 @@ function sheetLog(n,cal,meta){const q=Q,name=q==1?n:`${n} (${qf(q)} servings)`,t
 // 8. ACTIONS
 // =====================================================================
 function bkFile(){const n=new Date(),p=x=>String(x).padStart(2,'0'),d=iso(n),t=p(n.getHours())+'-'+p(n.getMinutes());return new File([JSON.stringify({app:LS,exported:n.toISOString(),exportedLocal:d+' '+t.replace('-',':'),data:S},null,1)],'big-skinny-health-backup-'+d+'_'+t+'.json',{type:'application/json'})}
+// The whole log as a spreadsheet (Catch Up S3): one row per food, exercise and weigh-in, oldest day first.
+// Nutrients are totals for the servings logged; a blank cell means it wasn't recorded.
+const csvHead=()=>['Date','Kind','Name','Brand','Servings','Calories',...NU.map(([,l,u])=>l+' ('+u+')'),'Minutes','Weight (lb)'];
+function logRows(){const L=[],days=Object.keys(S.days).sort(),blank=NU.map(()=>'');
+ days.forEach(d=>{MEALS.forEach(m=>items(d,m.k).forEach(x=>L.push([d,m.n,x.n||'',x.br||'',iq(x),num(x.cal),...NU.map(([k])=>x.nu&&x.nu[k]!=null?Math.round(num(x.nu[k])*iq(x)*10)/10:''),'',''])));
+  xItems(d).forEach(x=>L.push([d,'Exercise',x.n||'','','',-num(x.cal),...blank,Math.round(num(x.h)*60),'']))});
+ (S.wts||[]).forEach(w=>L.push([w.d,'Weight','','','','',...blank,'',num(w.lbs)]));
+ return L.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0)}
 function exportData(){flush();const f=bkFile(),u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);markBk();R()}
 async function shareData(){flush();const f=bkFile();try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Big Skinny Health Backup'});markBk();R()}else{exportData();alert('Sharing files is not supported here, so the backup was downloaded instead.')}}catch(e){if(e&&e.name!=='AbortError')exportData()}}
 // Rebuild the backup field by field so a damaged or hand-edited file can't break the app
@@ -1133,7 +1153,9 @@ const ACT={
  mvOpen:d=>{if(Date.now()-GEND<400)return;const k=d.m+'|'+d.i;MV=MV==k?null:k;R();const f=document.querySelector(MV?'.mvto button':`.grip[data-m="${d.m}"][data-i="${d.i}"]`);f&&f.focus()},
  mvTo:d=>{if(!MV)return;const [m,i]=MV.split('|');MV=null;const at=moveFood(m,+i,d.to);const g=document.querySelector(`.grip[data-m="${d.to}"][data-i="${at}"]`);g&&g.focus()},
  delItem:d=>{const a=items(D,d.m),i=+d.i,[x]=a.splice(i,1),day=D;if(!x)return;save();R();toast(`Deleted “${x.n}”`,()=>{items(day,d.m).splice(i,0,x);save();R()},'del')},
- copyY:d=>{const y=items(addDays(D,-1),d.m),day=D,ids=y.map(x=>logItem(day,d.m,x.n,x.cal,1,x).id);save();R();toast(`Copied ${y.length} item${y.length==1?'':'s'}`,()=>{const a=items(day,d.m);ids.forEach(id=>{const i=a.findIndex(x=>x.id==id);if(i>=0)a.splice(i,1)});save();R()})},
+ copyDay:()=>{const from=D,day=tdy(),ids=[];MEALS.forEach(m=>items(from,m.k).forEach(x=>ids.push([m.k,logItem(day,m.k,x.n,x.cal,1,x).id])));if(!ids.length)return;D=day;save();R();scrollTo(0,0);
+   toast(`Copied ${ids.length} item${ids.length==1?'':'s'} to today`,()=>{ids.forEach(([k,id])=>{const a=items(day,k),i=a.findIndex(x=>x.id==id);if(i>=0)a.splice(i,1)});save();R()})},
+  copyY:d=>{const y=items(addDays(D,-1),d.m),day=D,ids=y.map(x=>logItem(day,d.m,x.n,x.cal,1,x).id);save();R();toast(`Copied ${y.length} item${y.length==1?'':'s'}`,()=>{const a=items(day,d.m);ids.forEach(id=>{const i=a.findIndex(x=>x.id==id);if(i>=0)a.splice(i,1)});save();R()})},
  newFood:()=>{FE={id:null,n:'',br:'',cal:'',amt:'',u:'',nu:{}};FERR='';UE=0;R();scrollTo(0,0);setTimeout(()=>$('#fen')?.focus(),80)},
  editFood:d=>{const f=S.foods[+d.i];if(!f||isRec(f))return;FE={id:f.id,n:f.n||'',br:f.br||'',cal:f.cal,amt:num(f.amt)>0?f.amt:'',u:f.u||'',nu:{...(f.nu||{})},bc:f.bc||''};FERR='';UE=0;R();scrollTo(0,0)},
  feNoBc:()=>{FE.bc='';R()},
@@ -1225,6 +1247,8 @@ const ACT={
  wRange:d=>{WR=d.v;R()},
  wAll:()=>{WALL=WALL?0:1;R()},
  bkLater:()=>{S.set.bkSnooze=Date.now()-4*DAY_MS;save();R()},
+ csv:()=>{if(!window.CSV)return;const n=CSV.save('big-skinny-log',csvHead(),logRows());toast(n?'Downloaded '+n+' rows':'Nothing logged yet')},
+ awayOff:()=>{AWAY=0;D=tdy();T='today';R();scrollTo(0,0)},
  theme:d=>{S.set.theme=d.v;save();R()},
  share:shareData, export:exportData,
  importFile:(d,el)=>{const f=el.files&&el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{askRestore(parseBk(r.result))}catch(e){bkErr(e,'file')}el.value=''};r.onerror=()=>toast('Couldn’t read that file.');r.readAsText(f)},
@@ -1283,7 +1307,9 @@ function R(){applyTheme();if(D>tdy())D=tdy();
  $('#gear').classList.toggle('on',T=='more');
  const qi=TABS.findIndex(t=>t[0]=='add'),nb=t=>t[0]=='add'?`<button class="qab ${T=='add'?'on':''}"${T=='add'?' aria-current="page"':''} data-a="open" data-id="add" aria-label="Add food, exercise or weight"><b>+</b><span>Add</span></button>`:`<button class="tb ${T==t[0]?'on':''}"${T==t[0]?' aria-current="page"':''} style="--tc:${tabCols(t[0])[0]}" data-a="tab" data-id="${t[0]}"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[t[0]]}</svg><span>${t[1]}</span></button>`;
  patch($('#nav'),`<i class="hl" aria-hidden="true"></i><div class="nh">${TABS.slice(0,qi).map(nb).join('')}</div>${nb(TABS[qi])}<div class="nh">${TABS.slice(qi+1).map(nb).join('')}</div>`);
- placeHL(T);fitNames();navSync()}
+ placeHL(T);fitNames();navSync();
+ // Snapshot of Today, shown at once on the next open (guard.js)
+ window.Guard&&Guard.snap&&Guard.snap(LS,['app','nav'],()=>T=='today'&&D==tdy()&&OB<0&&!AWAY)}
 const APP=()=>$('#app');
 function slideIn(dir){const m=APP();m.style.transition='none';m.style.transform=`translate3d(${dir*Math.min(70,innerWidth*.15)}px,0,0)`;m.style.opacity='0';void m.offsetWidth;
  m.style.transition='transform .22s cubic-bezier(.16,1,.3,1),opacity .16s ease-out';m.style.transform='';m.style.opacity='';setTimeout(()=>{m.style.transition=''},240)}
@@ -1410,6 +1436,9 @@ let KEPT=0;const keepStore=()=>{if(!KEPT&&window.Guard){KEPT=1;Guard.keep()}};
 load();try{if(localStorage.getItem(LS)!=null)keepStore();else window.Guard&&Guard.check()}catch(e){}
 if(!S.set.onboarded)OB=0;   // first run: setup questionnaire
 SM=defMeal();LM=SM;
+// Welcome back after 7 or more days away, once something has been logged
+const awayCheck=()=>{const n=window.Guard&&Guard.away?Guard.away(LS):0;if(n>=7&&Object.keys(S.days).length&&OB<0){AWAY=Math.floor(n);return 1}};
+awayCheck();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&awayCheck())R()});
 R();
 // Sync across devices (sync.js). apply() takes a copy from the cloud through the same checks as a restored backup.
 window.CloudSync&&CloudSync.init({app:'diet',name:'Big Skinny',key:LS,what:'your log',version:()=>MIGRATIONS.length,btn:'btn',btn2:'btn g bd',
@@ -1417,6 +1446,10 @@ window.CloudSync&&CloudSync.init({app:'diet',name:'Big Skinny',key:LS,what:'your
  apply:obj=>{S=parseBk(JSON.stringify(obj));migrate();RECC=null;flush();if(D>tdy())D=tdy();OB=S.set.onboarded?-1:0;R()},render:()=>R()});
 addEventListener('resize',()=>{fitNames();if(OB<0)placeHL(T)});
 document.fonts&&document.fonts.ready.then(()=>{fitNames();if(OB<0)placeHL(T)});
+// Home screen shortcut (long-press the icon, manifest "shortcuts"): ./#go=add opens Log food. Read when the app starts
+// and when it is already open (Android then only changes the hash). The hash is cleared so a reload opens normally.
+function goLink(){if(location.hash!='#go=add')return;history.replaceState(null,'',location.pathname+location.search);if(OB<0)goTab('add')}
+goLink();addEventListener('hashchange',goLink);
 // Web app: lets it install to the home screen and open offline (needs https, so not when opened as a local file)
 if('serviceWorker' in navigator&&location.protocol=='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>

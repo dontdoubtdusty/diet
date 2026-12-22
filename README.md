@@ -18,6 +18,8 @@ A simple calorie tracker that runs in your browser. It's part of the Big apps, a
 - Light, dark and automatic themes, plus a Day/Night option that switches to dark at 6pm and back to light at 6am
 - Light haptic ticks when you save, delete, finish or toggle something, and buttons that visibly press in on every tap. Turn haptics off under **Settings > Haptics**.
 - Backups you can share, download and import, with a weekly reminder
+- **Download log (CSV)** under **Settings > Backup**: foods with nutrients, exercise and weigh-ins, as a spreadsheet file
+- After a week or more away, a **Welcome back** card: days you didn't log stay out of your averages
 - Optional sync across devices with an email sign-in
 
 ## Using it
