@@ -3,7 +3,6 @@
 ## Open reminders
 - [S] Phone-test the Small pieces, 0.55.0 (board, Needs testing). Its weak-signal opening can only be tested on the phone (helper starts on https only).
 - [S] Phone-test Food lookup, 0.52.0 (board, Needs testing): a real scan, offline rescan, Search online; update the app on every synced device (data v9).
-- [S] Phone-test the Connie fixes (board, Needs testing): step 3 done and pushed 2026-12-21.
 
 ## Sessions
 | # | Date | Version | Done | Next |
@@ -18,3 +17,4 @@
 | 7 | 2026-12-21 | 0.51.0 | Catch Up M5: nutrients per food and per day (data v8: nu on foods and logged items, set.nut), Nutrients card on Today, editor boxes, recipes add up parts, optional Added sugar and Cholesterol trackers with General / Watching / own and General / Lowering LDL / Doctor's limits. Builds the two tracker idea cards (removed; leftovers named on the Nutrients card). check-nutrients.js 21 of 21 PASS, app-check gate PASS (first-run screen only, no fixture), bad-shape and unreadable 7/7. Committed and pushed (7705089). | Owner: phone-test (board card). |
 | 8 | 2026-12-21 | 0.52.0 | 0.52.0 Catch Up L3: Scan barcode (BarcodeDetector, typed number fallback) and Search online (Open Food Facts; search.openfoodfacts.org, old cgi search needs an account); found foods saved to My foods with bc, known barcodes log offline; data v9. Check claude/check-lookup.js 24/24, check-nutrients ALL PASS, app-check PASS. Committed and pushed (024bb28), live. | Owner phone-tests Food lookup (Needs testing); update the app on every synced device. Catch Up M6 (suggested target) later. |
 | 9 | 2026-12-21 | 0.55.0 | 0.55.0 live: Welcome back, food log CSV, field-sizing names, weak-signal opening, snapshot (Catch Up S1-S4, S23). | Test on the phone (board's Needs testing card); then the next plan or a rest. |
+| 10 | 2026-12-22 | 0.55.2 | Test scripts that start Edge now delete the throwaway browser profile on exit, with retries (leftovers had filled C:). Ran after the change: pass, nothing left behind. Pushed (d99ebb1); no app change. | Nothing from this. |
