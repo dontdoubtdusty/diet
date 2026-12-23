@@ -49,6 +49,8 @@ navigator.mediaDevices.getUserMedia=async()=>{const c=document.createElement('ca
 (async () => {
   const prof = fs.mkdtempSync(path.join(OUT, "prof-"));
   const ed = cp.spawn(EDGE, ["--headless=new", "--disable-gpu", `--remote-debugging-port=${PORT}`, `--user-data-dir=${prof}`, "--autoplay-policy=no-user-gesture-required", "about:blank"]);
+  // Deletes the throwaway browser profile however the script ends; retries because Edge holds its files for a moment after it closes
+  process.on("exit", () => { ed.kill(); for (let i = 0; i < 40 && fs.existsSync(prof); i++) { try { fs.rmSync(prof, { recursive: true, force: true }); } catch { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 250); } } });
   let tabs; for (let i = 0; i < 40; i++) { try { tabs = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json(); if (tabs.length) break; } catch (e) {} await sleep(250); }
   const ws = new WebSocket(tabs.find(t => t.type === "page").webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
   let id = 0; const wait = new Map();
