@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.55.3 (2026-12-23)
+- The app's fonts now come with it instead of from Google, so it looks the same with no connection.
+
 ## 0.55.2 (2026-12-22)
 - Tapping on a busy day is faster: with 31 foods logged, a tap that changes a serving redraws in about 27 ms instead of 43 on a slower phone (the app now skips the parts of the screen that did not change).
 
