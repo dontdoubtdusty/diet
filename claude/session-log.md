@@ -1,8 +1,7 @@
 # Session log
 
 ## Open reminders
-- [S] Phone-test the Small pieces, 0.55.0 (board, Needs testing). Its weak-signal opening can only be tested on the phone (helper starts on https only).
-- [S] Phone-test Food lookup, 0.52.0 (board, Needs testing): a real scan, offline rescan, Search online; update the app on every synced device (data v9).
+- [S] Test sync on two devices (board, Needs testing). The other phone checks passed (owner, 2026-12-24).
 
 ## Sessions
 | # | Date | Version | Done | Next |
