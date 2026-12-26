@@ -2,6 +2,7 @@
 
 ## Doing
 ## Needs testing
+- **Skip setup and sign in** [Setup]: on a phone or browser where Big Skinny was never opened, tap Skip setup and sign in on the first question and sign in for real. Your log should appear on Today without answering the questions (the check here used a stand-in for sync).
 - **Sync on two devices** [Sync]: the rest of the phone checks passed (owner, 2026-12-24). Update the app on every synced device (data v9), sign in on two, change something on one and see it on the other. Then change something on one while the other is offline: Settings shows the spare copy and Restore works.
 
 ## Up next

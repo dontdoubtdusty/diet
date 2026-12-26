@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.56.0 (2026-12-26)
+- New phone, same log: the first setup question now has **Skip setup and sign in**. Sign in to bring your synced log over, or restore a backup file, without answering the questions again.
+
 ## 0.55.3 (2026-12-23)
 - The app's fonts now come with it instead of from Google, so it looks the same with no connection.
 

@@ -4,7 +4,7 @@ A simple calorie tracker that runs in your browser. It's part of the Big apps, a
 
 ## Features
 
-- A first-run setup that works out a daily calorie target (Mifflin-St Jeor formula, adjusted for activity level and weight-loss pace)
+- A first-run setup that works out a daily calorie target (Mifflin-St Jeor formula, adjusted for activity level and weight-loss pace). Already use the app on another device? Skip it and sign in, or restore a backup
 - An activity picker on Today (Sitting, Some, On feet, Physical) for how much you moved that day outside workouts. Each day's target follows it, and new days start at your usual level. Workouts are logged as exercise, so they aren't counted twice.
 - Your goal weight and pace on the Goal tab. The details that rarely change (sex, birth month and year, height, usual activity) are under **Settings > About you**, and your age keeps itself up to date from your birth month.
 - Logging food for breakfast, lunch, dinner and snacks, with servings, brands and serving sizes

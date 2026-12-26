@@ -18,3 +18,4 @@
 | 9 | 2026-12-21 | 0.55.0 | 0.55.0 live: Welcome back, food log CSV, field-sizing names, weak-signal opening, snapshot (Catch Up S1-S4, S23). | Test on the phone (board's Needs testing card); then the next plan or a rest. |
 | 10 | 2026-12-22 | 0.55.2 | Test scripts that start Edge now delete the throwaway browser profile on exit, with retries (leftovers had filled C:). Ran after the change: pass, nothing left behind. Pushed (d99ebb1); no app change. | Nothing from this. |
 | 11 | 2026-12-23 | 0.55.3 | Fonts now ship with the app and are saved for offline use (they came from Google). big-check has no gaps, app-check --gate PASS. | Nothing open from this. |
+| 12 | 2026-12-26 | 0.56.0 | 0.56.0: Skip setup and sign in on the first setup question, rebuilt from the never-merged October branch (pull request 3). check-setup-signin 13 of 13, gate PASS. | Owner tries it on a phone (board). |
